@@ -1,5 +1,12 @@
 [
   {
+    "version": "v1.25.1A", "date": "2026.12.04", "type": "minor", "open": true,
+    "summary": "概要: お問い合わせを追加",
+    "items": [
+      { "tag": "add", "text": "「設定 → その他」に「お問い合わせ」を追加。機能のリクエスト・不具合の報告・使い方の質問・感想などを、近いものを選んで気軽に送れます(about.tsumiki.app/contact)" }
+    ]
+  },
+  {
     "version": "v1.25.1", "date": "2026.12.03", "type": "minor", "open": true,
     "summary": "概要: 記録の追加・編集をかんたんに, スマホの見た目の調整, 積み木を大きく",
     "items": [

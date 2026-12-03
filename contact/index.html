@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ツミキappへのお問い合わせ。機能のリクエスト、不具合の報告、使い方の質問、感想など、気軽にどうぞ。">
+<title>Contact — ツミキapp</title>
+<link rel="canonical" href="https://about.tsumiki.app/contact/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ツミキapp">
+<meta property="og:title" content="Contact — ツミキapp">
+<meta property="og:description" content="ツミキappへのお問い合わせ。機能のリクエスト、不具合の報告、使い方の質問、感想など、気軽にどうぞ。">
+<meta property="og:url" content="https://about.tsumiki.app/contact/">
+<meta property="og:image" content="https://tsumiki.app/app-icon-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="https://tsumiki.app/favicon-v2.ico?v=2" type="image/x-icon">
+<link rel="icon" href="https://tsumiki.app/favicon-v2.png" type="image/png">
+<link rel="shortcut icon" href="https://tsumiki.app/favicon-v2.ico?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="https://tsumiki.app/favicon-v2-32x.png?v=2">
+<link rel="icon" type="image/png" sizes="48x48" href="https://tsumiki.app/favicon-v2-48x.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="https://tsumiki.app/apple-touch-icon-v2.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@14,100;14,200;14,400&family=Jost:wght@300;400;500&family=Zen+Kaku+Gothic+Antique:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script src="https://www.google.com/recaptcha/api.js?render=6LfsiZgsAAAAANQMq3doqNAMje_TpSltoO4JiI9T" async defer></script>
+</head>
+<body class="light">
+<script>try{if(localStorage.getItem('tsumiki_theme')==='dark')document.body.className='dark';}catch(e){}</script>
+
+<div class="top-buttons">
+  <button class="icon-btn" id="themeToggle" aria-label="テーマ切り替え" data-i18n-aria="theme">
+    <svg id="moonIcon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    <svg id="sunIcon"  viewBox="0 0 24 24" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+  </button>
+</div>
+
+<div class="wrapper">
+
+  <div class="page-header">
+    <a class="logo-link" href="https://about.tsumiki.app/">
+      <img id="siteLogo" src="https://tsumiki.app/tsumiki_logo.svg" alt="ツミキapp">
+    </a>
+    <h1>Contact</h1>
+    <p data-i18n="lead">ほしい機能、見つけた不具合、使い方の質問、ひとことの感想まで。<br>ツミキappのことなら、なんでも気軽に送ってください。</p>
+  </div>
+
+  <nav class="nav-pills">
+    <a href="https://about.tsumiki.app/" class="nav-pill">HOME</a>
+    <a href="https://about.tsumiki.app/blog/" class="nav-pill">BLOG</a>
+    <a href="https://about.tsumiki.app/changelog/" class="nav-pill">CHANGELOG</a>
+    <a href="https://about.tsumiki.app/help/" class="nav-pill">HELP</a>
+    <span class="nav-pill active">CONTACT</span>
+    <a href="https://tsumiki.app/" class="nav-pill">TSUMIKI.APP</a>
+  </nav>
+
+  <form class="contact-form" id="contactForm" novalidate>
+
+    <!-- 1. どんなこと? -->
+    <div class="contact-block contact-block-cats">
+      <div class="contact-label" id="contactCatLabel"><span class="contact-step">1</span><span data-i18n="catLabel">どんなことですか?</span></div>
+      <div class="contact-cats" id="contactCats" role="radiogroup" aria-labelledby="contactCatLabel"></div>
+      <p class="contact-error" id="catError" hidden></p>
+    </div>
+
+    <!-- 2. 内容 -->
+    <div class="contact-block">
+      <label class="contact-label" for="contactMessage"><span class="contact-step">2</span><span data-i18n="msgLabel">内容</span></label>
+      <p class="contact-hint" id="contactHint"></p>
+      <textarea id="contactMessage" class="contact-input contact-textarea" rows="7" maxlength="4500"></textarea>
+      <div class="contact-under">
+        <p class="contact-error" id="msgError" hidden></p>
+        <span class="contact-count" id="contactCount">0 / 4500</span>
+      </div>
+      <div class="contact-env" id="contactEnvWrap" hidden>
+        <label class="contact-check">
+          <input type="checkbox" id="contactEnv" checked>
+          <span data-i18n="envLabel">使っている環境もいっしょに送る(原因を調べやすくなります)</span>
+        </label>
+        <div class="contact-env-preview" id="contactEnvPreview"></div>
+      </div>
+    </div>
+
+    <!-- 3. 連絡先 -->
+    <div class="contact-block">
+      <label class="contact-label" for="contactEmail"><span class="contact-step">3</span><span data-i18n="emailLabel">メールアドレス</span></label>
+      <p class="contact-hint" data-i18n="emailHint">お返事を送るときにだけ使います。</p>
+      <input type="email" id="contactEmail" class="contact-input" autocomplete="email" inputmode="email" placeholder="you@example.com">
+      <p class="contact-error" id="emailError" hidden></p>
+
+      <label class="contact-label contact-label-sub" for="contactName"><span data-i18n="nameLabel">お名前・ニックネーム</span><span class="contact-optional" data-i18n="optional">なくてもOK</span></label>
+      <input type="text" id="contactName" class="contact-input" autocomplete="nickname" maxlength="60">
+    </div>
+
+    <div class="contact-send">
+      <button type="submit" class="hero-btn contact-submit" id="contactSubmit">
+        <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        <span data-i18n="send">送信する</span>
+      </button>
+      <p class="contact-status" id="contactStatus" role="status" aria-live="polite"></p>
+      <p class="contact-fine" data-i18n-html="privacy">送信すると、<a href="https://super-hiko14.com/privacypolicy" target="_blank" rel="noopener">プライバシーポリシー</a>に同意したものとします。</p>
+      <p class="contact-fine">This site is protected by reCAPTCHA and the Google
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a> and
+        <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Terms of Service</a> apply.</p>
+    </div>
+  </form>
+
+  <!-- 送ったあと -->
+  <div class="contact-done" id="contactDone" hidden tabindex="-1">
+    <div class="contact-done-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <h2 data-i18n="doneTitle">送信しました</h2>
+    <p data-i18n="doneText">送ってくださって、ありがとうございます。<br>すべてに目を通しています。お返事が必要な内容には、メールでご連絡します。</p>
+    <div class="contact-done-actions">
+      <a href="https://tsumiki.app/" class="hero-btn" data-i18n="backToApp">ツミキappにもどる</a>
+      <button type="button" class="pill-link" id="contactAgain" data-i18n="again">もう1件送る</button>
+    </div>
+  </div>
+
+  <hr>
+  <footer>
+    © 2025-2026 ツミキapp / Super Hiko14 / 高級ジェネ™ All Rights Reserved.
+    <div class="footer-credit" aria-label="Created by Super Hiko14">
+      <div class="footer-credit-label">Created by</div>
+      <div class="footer-credit-main">Super Hiko14<span class="footer-credit-dot">.</span></div>
+    </div>
+  </footer>
+</div>
+
+<script src="../script.js"></script>
+<script src="./contact.js"></script>
+</body>
+</html>
