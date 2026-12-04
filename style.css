@@ -388,6 +388,47 @@ body.dark .cl-subtab.active { background:var(--primary-color-dark); }
 .cl-subhead-date { font-size:.78rem; opacity:.5; font-variant-numeric:tabular-nums; }
 .cl-subhead + .cl-summary { margin-top:6px; }
 
+/* CHANGELOG の絞り込み */
+.cl-filter { margin-bottom:28px; }
+.cl-search { margin-bottom:14px; }
+.cl-search .search-input { padding-right:48px; -webkit-appearance:none; appearance:none; }
+.cl-search .search-input::-webkit-search-cancel-button { display:none; }
+.cl-search-clear {
+  position:absolute; right:10px; top:50%; transform:translateY(-50%);
+  width:32px; height:32px; border:none; border-radius:50%; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  background:transparent; color:inherit; opacity:.45; transition:opacity .2s, background .2s;
+}
+.cl-search-clear:hover { opacity:.8; background:var(--panel-light-hover); }
+body.dark .cl-search-clear:hover { background:var(--panel-dark-2); }
+.cl-search-clear[hidden] { display:none; }
+.cl-search-clear svg { width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; }
+.cl-tag-filter { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
+.cl-tag-btn {
+  display:inline-flex; align-items:center; gap:7px;
+  padding:7px 16px; border-radius:24px; border:none; cursor:pointer;
+  font-family:inherit; font-size:.82rem; color:#323232;
+  background:var(--panel-light); transition:background .2s, color .2s;
+}
+body.dark .cl-tag-btn { background:var(--panel-dark); color:#e8e8e8; }
+.cl-tag-btn:hover { background:var(--panel-light-hover); }
+body.dark .cl-tag-btn:hover { background:var(--panel-dark-2); }
+.cl-tag-btn.active { background:var(--primary-color); color:#fff; }
+body.dark .cl-tag-btn.active { background:var(--primary-color-dark); }
+.cl-tag-btn.active .legend-dot { box-shadow:0 0 0 2px rgba(255,255,255,.7); }
+.cl-tag-count { font-size:.72rem; opacity:.6; font-variant-numeric:tabular-nums; }
+.cl-tag-count:empty { display:none; }
+.cl-result { text-align:center; font-size:.8rem; opacity:.55; margin-top:14px; min-height:1.2em; }
+.cl-result:empty { display:none; }
+.cl-empty { text-align:center; padding:48px 20px; font-size:.9rem; opacity:.55; line-height:1.9; }
+.cl-filtered .cl-subhead:first-child { margin-top:18px; }
+.cl-hit-version + .cl-hit-version { margin-top:6px; padding-top:4px; border-top:1px dashed var(--panel-light-border); }
+body.dark .cl-hit-version + .cl-hit-version { border-color:var(--panel-dark-2); }
+mark.cl-mark {
+  background:rgba(157,180,200,.38); color:inherit; border-radius:4px; padding:0 2px;
+}
+body.dark mark.cl-mark { background:rgba(122,149,171,.45); }
+
 /* LEGEND */
 .legend {
   display:flex; gap:10px; flex-wrap:wrap; margin-bottom:32px;
