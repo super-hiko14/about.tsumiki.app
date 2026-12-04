@@ -704,6 +704,8 @@ body.dark .copy-toast { background: #e8e8e8; color: #323232; }
 }
 body.dark .palette-swatch { border-color: rgba(255,255,255,.08); }
 .palette-item:hover .palette-swatch { transform: scale(1.08); }
+.palette-item:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 4px; border-radius: 10px; }
+body.dark .palette-item:focus-visible { outline-color: var(--primary-color-dark); }
 .palette-hex {
   font-size: .72rem;
   opacity: .55;
