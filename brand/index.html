@@ -234,8 +234,16 @@
 <script>
   // パレットのカラーコードコピー
   document.querySelectorAll('.palette-item').forEach(item => {
+    // キーボードでも選んでコピーできるように(Tab で移って Enter / Space)
+    item.setAttribute('role', 'button');
+    item.setAttribute('tabindex', '0');
+    item.setAttribute('aria-label', item.getAttribute('title') || '');
+    item.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); item.click(); }
+    });
     item.addEventListener('click', () => {
       const hex = item.getAttribute('data-hex');
+      if (!navigator.clipboard) return;
       navigator.clipboard.writeText(hex).then(() => {
         const toast = document.getElementById('copyToast');
         toast.textContent = `${hex} をコピーしました`;
