@@ -27,8 +27,14 @@ function applyTheme(isDark) {
   }
 }
 
+// Cookie をブロックしている Safari などでは localStorage にさわるだけで例外になる。
+// ここで止まると、ブログ・変更履歴・ヘルプまで何も出なくなるので、読めないときは無いものとして続ける
+function readStoredTheme() {
+  try { return localStorage.getItem(THEME_KEY); } catch (e) { return null; }
+}
+
 function initTheme() {
-  const saved = localStorage.getItem(THEME_KEY);
+  const saved = readStoredTheme();
   if (saved === 'dark') {
     applyTheme(true);
   } else if (saved === 'light') {
@@ -41,7 +47,7 @@ function initTheme() {
 function toggleTheme() {
   const isDark = !document.body.classList.contains('dark');
   applyTheme(isDark);
-  localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+  try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) { }
 }
 
 // タグの名前(posts.json で tagLabel を省略したときに使う)
@@ -365,7 +371,8 @@ function bindBlogEvents() {
       }
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeBlogModal(true);
+      // 記事を開いていないときの Esc で、URL の ?post= やタイトルを書きかえない
+      if (e.key === 'Escape' && modal.classList.contains('open')) closeBlogModal(true);
     });
   }
 }
