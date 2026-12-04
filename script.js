@@ -420,9 +420,174 @@ function changelogItemsHtml(v) {
     </div>`;
 }
 
+// ── 絞り込み(キーワード・種類) ──
+const CL_FILTER = { q: '', tag: '' };
+
+function clPlain(html) {
+  const d = document.createElement('div');
+  d.innerHTML = html || '';
+  return (d.textContent || '').toLowerCase();
+}
+
+function clNormalizeQuery(q) {
+  return (q || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+}
+
+// すべての言葉を含むものだけ(スペースで区切ると AND)
+function clMatches(text, words) {
+  return words.every(w => text.includes(w));
+}
+
+function clItemMatches(item, words, tag) {
+  if (tag && item.tag !== tag) return false;
+  if (!item.tag && (tag || words.length)) return false;
+  return !words.length || clMatches(clPlain(item.text), words);
+}
+
+// 見つかった言葉に印を付ける(リンクなどの HTML は壊さないよう、文字の部分だけを見る)
+function clHighlight(root, words) {
+  if (!words.length) return;
+  const re = new RegExp('(' + words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'gi');
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(node => {
+    if (!re.test(node.nodeValue)) return;
+    re.lastIndex = 0;
+    const frag = document.createDocumentFragment();
+    node.nodeValue.split(re).forEach((part, i) => {
+      if (!part) return;
+      if (i % 2 === 1) {
+        const m = document.createElement('mark');
+        m.className = 'cl-mark';
+        m.textContent = part;
+        frag.appendChild(m);
+      } else {
+        frag.appendChild(document.createTextNode(part));
+      }
+    });
+    node.parentNode.replaceChild(frag, node);
+  });
+}
+
+function renderChangelogFiltered(tl) {
+  const words = clNormalizeQuery(CL_FILTER.q);
+  const tag = CL_FILTER.tag;
+  let hitCount = 0;
+  let versionCount = 0;
+  const html = changelogGroups().map((g, i) => {
+    const hits = g.versions.map(v => {
+      const items = v.items.filter(item => clItemMatches(item, words, tag));
+      const summaryHit = !tag && words.length && clMatches(clPlain(v.summary), words);
+      return { v, items, summaryHit };
+    }).filter(h => h.items.length || h.summaryHit);
+    if (!hits.length) return '';
+    versionCount += hits.length;
+    hitCount += hits.reduce((n, h) => n + h.items.length, 0);
+    const latest = g.versions[g.versions.length - 1];
+    const main = g.versions.find(v => v.version === g.base) || g.versions[0];
+    const sub = g.versions.length > 1 ? `<span class="cl-version-sub">〜${latest.version === g.base ? '' : latest.version.slice(g.base.length)}</span>` : '';
+    return `
+    <div class="cl-entry cl-filtered open" id="entry-${i}">
+      <div class="cl-header" data-index="${i}">
+        <span class="cl-version">${g.base}${sub}</span>
+        <span class="cl-badge ${changelogBadgeClass(main.type)}">${changelogBadgeLabel(main.type)}</span>
+        <span class="cl-date">${latest.date}</span>
+        <svg class="cl-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="cl-body">
+        ${hits.map(h => `
+        <div class="cl-hit-version">
+          ${g.versions.length > 1 ? `<div class="cl-subhead"><span>${h.v.version}</span><span class="cl-subhead-date">${h.v.date}</span></div>` : ''}
+          ${h.summaryHit ? `<p class="cl-summary">${h.v.summary}</p>` : '<div style="height:16px"></div>'}
+          <div class="cl-items">
+            ${h.items.map(item => `
+            <div class="cl-item">
+              <span class="cl-tag ${changelogTagClass(item.tag)}">${changelogTagLabel(item.tag)}</span>
+              <span class="cl-item-text">${item.text}</span>
+            </div>`).join('')}
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+  tl.innerHTML = html || `<div class="cl-empty">見つかりませんでした。<br>ほかの言葉や、「すべて」で探してみてください。</div>`;
+  tl.querySelectorAll('.cl-item-text, .cl-summary').forEach(el => clHighlight(el, words));
+  const result = document.getElementById('clResult');
+  if (result) result.textContent = html ? `${versionCount}つの版で ${hitCount}件 見つかりました` : '';
+}
+
+function updateChangelogTagCounts() {
+  const words = clNormalizeQuery(CL_FILTER.q);
+  document.querySelectorAll('.cl-tag-btn[data-tag]').forEach(btn => {
+    const t = btn.getAttribute('data-tag');
+    const c = btn.querySelector('.cl-tag-count');
+    if (!c || !t) return;
+    let n = 0;
+    CHANGELOG_VERSIONS.forEach(v => v.items.forEach(item => { if (clItemMatches(item, words, t)) n++; }));
+    c.textContent = CHANGELOG_VERSIONS.length ? String(n) : '';
+  });
+}
+
+// 今の絞り込みを URL に残す(そのまま共有できるように)
+function syncChangelogUrl() {
+  try {
+    const url = new URL(location.href);
+    if (CL_FILTER.q.trim()) url.searchParams.set('q', CL_FILTER.q.trim()); else url.searchParams.delete('q');
+    if (CL_FILTER.tag) url.searchParams.set('tag', CL_FILTER.tag); else url.searchParams.delete('tag');
+    history.replaceState(null, '', url.pathname + url.search + url.hash);
+  } catch (e) { }
+}
+
+function bindChangelogFilter() {
+  const input = document.getElementById('clSearch');
+  const tags = document.getElementById('clTagFilter');
+  if (!input || !tags) return;
+  const clear = document.getElementById('clSearchClear');
+  try {
+    const params = new URLSearchParams(location.search);
+    CL_FILTER.q = params.get('q') || '';
+    const t = params.get('tag') || '';
+    CL_FILTER.tag = ['add', 'change', 'fix', 'remove'].includes(t) ? t : '';
+  } catch (e) { }
+  input.value = CL_FILTER.q;
+  const syncTagButtons = () => tags.querySelectorAll('.cl-tag-btn').forEach(b => {
+    const on = b.getAttribute('data-tag') === CL_FILTER.tag;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', on);
+  });
+  syncTagButtons();
+  if (clear) clear.hidden = !CL_FILTER.q;
+  let timer = null;
+  input.addEventListener('input', () => {
+    if (clear) clear.hidden = !input.value;
+    clearTimeout(timer);
+    timer = setTimeout(() => { CL_FILTER.q = input.value; renderChangelog(); syncChangelogUrl(); }, 150);
+  });
+  input.addEventListener('keydown', e => { if (e.key === 'Escape' && input.value) { input.value = ''; input.dispatchEvent(new Event('input')); } });
+  if (clear) clear.addEventListener('click', () => { input.value = ''; input.dispatchEvent(new Event('input')); input.focus(); });
+  tags.addEventListener('click', e => {
+    const btn = e.target.closest('.cl-tag-btn');
+    if (!btn) return;
+    const t = btn.getAttribute('data-tag');
+    // 選んでいる種類をもう一度押したら「すべて」に戻す
+    CL_FILTER.tag = CL_FILTER.tag === t ? '' : t;
+    syncTagButtons();
+    renderChangelog();
+    syncChangelogUrl();
+  });
+}
+
 function renderChangelog() {
   const tl = document.getElementById('timeline');
   if (!tl) return;
+  updateChangelogTagCounts();
+  if (CL_FILTER.q.trim() || CL_FILTER.tag) {
+    renderChangelogFiltered(tl);
+    return;
+  }
+  const result = document.getElementById('clResult');
+  if (result) result.textContent = '';
   tl.innerHTML = changelogGroups().map((g, i) => {
     const list = g.versions;
     const latest = list[list.length - 1];
@@ -531,6 +696,7 @@ document.addEventListener('DOMContentLoaded', () => {
   bindThemeButton();
   bindBlogEvents();
   bindChangelogEvents();
+  bindChangelogFilter();
   initBlog();
   initHelp();
   var scriptTag = document.querySelector('script[src*="script.js"]');

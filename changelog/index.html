@@ -55,11 +55,21 @@
     <a href="https://tsumiki.app/" class="nav-pill">TSUMIKI.APP</a>
   </nav>
 
-  <div class="legend">
-    <div class="legend-item"><div class="legend-dot" style="background:var(--tag-add)"></div>追加</div>
-    <div class="legend-item"><div class="legend-dot" style="background:var(--tag-change)"></div>変更</div>
-    <div class="legend-item"><div class="legend-dot" style="background:var(--tag-fix)"></div>修正</div>
-    <div class="legend-item"><div class="legend-dot" style="background:var(--tag-remove)"></div>削除</div>
+  <!-- 絞り込み: キーワードと種類。種類のボタンは色の見分けも兼ねる -->
+  <div class="cl-filter">
+    <div class="search-wrap cl-search">
+      <svg class="search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input class="search-input" id="clSearch" type="search" placeholder="キーワードで探す(例: ToDo、通知、ダーク)" aria-label="更新履歴をキーワードで探す" autocomplete="off" enterkeyhint="search">
+      <button type="button" class="cl-search-clear" id="clSearchClear" aria-label="キーワードを消す" hidden><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="cl-tag-filter" id="clTagFilter" role="group" aria-label="種類で絞り込む">
+      <button type="button" class="cl-tag-btn active" data-tag="" aria-pressed="true">すべて</button>
+      <button type="button" class="cl-tag-btn" data-tag="add" aria-pressed="false"><span class="legend-dot" style="background:var(--tag-add)"></span>追加<span class="cl-tag-count"></span></button>
+      <button type="button" class="cl-tag-btn" data-tag="change" aria-pressed="false"><span class="legend-dot" style="background:var(--tag-change)"></span>変更<span class="cl-tag-count"></span></button>
+      <button type="button" class="cl-tag-btn" data-tag="fix" aria-pressed="false"><span class="legend-dot" style="background:var(--tag-fix)"></span>修正<span class="cl-tag-count"></span></button>
+      <button type="button" class="cl-tag-btn" data-tag="remove" aria-pressed="false"><span class="legend-dot" style="background:var(--tag-remove)"></span>削除<span class="cl-tag-count"></span></button>
+    </div>
+    <p class="cl-result" id="clResult" aria-live="polite"></p>
   </div>
 
   <div class="timeline" id="timeline"></div>
