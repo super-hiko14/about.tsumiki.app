@@ -1007,7 +1007,7 @@ body.dark .contact-cat svg { stroke:var(--primary-color-dark); }
 body.dark .contact-cat:hover { background:var(--panel-dark-2); }
 .contact-cat.active, body.dark .contact-cat.active { background:var(--primary-color); color:#fff; }
 body.dark .contact-cat.active { background:var(--primary-color-dark); }
-.contact-cat.active svg { stroke:#fff; }
+.contact-cat.active svg, body.dark .contact-cat.active svg { stroke:#fff; }
 .contact-cat:focus-visible { outline:2px solid var(--primary-color); outline-offset:2px; }
 
 .contact-input {
