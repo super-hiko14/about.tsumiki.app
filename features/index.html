@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="ツミキappの機能紹介。タイマー/音楽/ToDo/統計/積み木/暗記カードが1ページにそろった、登録不要の勉強時間管理ツール。">
+<meta name="description" content="ツミキappの機能紹介。集中する/振り返る/計画する/覚える。タイマー/音楽/ToDo/統計/教材/暗記カードが1ページにそろった、登録不要の勉強時間管理ツール。">
 <title>ツミキappの魅力 — Features — ツミキapp</title>
 <link rel="canonical" href="https://about.tsumiki.app/features/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ツミキapp">
 <meta property="og:title" content="ツミキappの魅力 — Features — ツミキapp">
-<meta property="og:description" content="ツミキappの機能紹介。タイマー/音楽/ToDo/統計/積み木/暗記カードが1ページにそろった、登録不要の勉強時間管理ツール。">
+<meta property="og:description" content="ツミキappの機能紹介。集中する/振り返る/計画する/覚える。タイマー/音楽/ToDo/統計/教材/暗記カードが1ページにそろった、登録不要の勉強時間管理ツール。">
 <meta property="og:url" content="https://about.tsumiki.app/features/">
 <meta property="og:image" content="https://tsumiki.app/app-icon-512.png">
 <meta name="twitter:card" content="summary">
@@ -64,9 +64,15 @@ body.dark .feat-fact-val { color: var(--primary-color-dark); }
 
 /* ── ページ内の目次(スクロールしても上に残る) ── */
 .feat-jump-wrap {
-  position: sticky; top: 0; z-index: 900;
-  padding: 14px 20px; margin-top: 56px;
+  position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+  padding: 14px 20px;
+  opacity: 0; visibility: hidden; transform: translateY(-8px);
+  transition: opacity .25s, transform .25s, visibility .25s;
 }
+.feat-jump-wrap.show { opacity: 1; visibility: visible; transform: none; }
+/* 下の文字と重ならないよう、ページと同じ色の帯にする */
+.feat-jump-wrap { background: var(--bg-light); }
+body.dark .feat-jump-wrap { background: var(--bg-dark); }
 .feat-jump {
   display: flex; gap: 6px; justify-content: center;
   max-width: 760px; margin: 0 auto; overflow-x: auto; scrollbar-width: none;
@@ -249,6 +255,7 @@ body.dark .td-check:checked { background: var(--primary-color-dark); border-colo
 .td-high .td-dot { background: var(--prio-high); }
 .td-normal .td-dot { background: var(--prio-normal); }
 .td-low .td-dot { background: var(--prio-low); }
+.td-infos { display: flex; flex-wrap: wrap; gap: 2px 12px; }
 .td-info { display: inline-flex; align-items: center; gap: 4px; margin-top: 2px; font-size: .74rem; opacity: .6; }
 .td-item.done .td-info { opacity: .35; }
 .td-info svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
@@ -284,12 +291,12 @@ body.dark .k-count { color: var(--primary-color-dark); }
 
 /* 暗記カード */
 .fc-stage {
-  position: relative; height: 300px; border-radius: 24px; overflow: hidden;
+  position: relative; height: 340px; border-radius: 24px; overflow: hidden;
   background: rgba(0,0,0,.88); color: #fff; user-select: none; -webkit-user-select: none;
   display: flex; align-items: center; justify-content: center; touch-action: none; cursor: pointer;
 }
 .fc-counter { position: absolute; top: 14px; right: 18px; font-size: .8rem; opacity: .7; font-variant-numeric: tabular-nums; }
-.fc-scene { width: 82%; height: 170px; perspective: 800px; }
+.fc-scene { width: 82%; height: 170px; margin-top: -34px; perspective: 800px; }
 .fc-scene.swiping { transition: transform .18s, opacity .18s; opacity: 0; }
 .fc-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
 .fc-face {
@@ -302,15 +309,14 @@ body.dark .k-count { color: var(--primary-color-dark); }
 .fc-hint { position: absolute; bottom: 16px; left: 0; right: 0; text-align: center; font-size: .76rem; opacity: .45; pointer-events: none; }
 .fc-end { display: flex; flex-direction: column; align-items: center; gap: 10px; cursor: default; }
 .fc-end[hidden] { display: none; }
-.fc-end div:last-of-type { font-size: .82rem; opacity: .6; }
 
 /* カスタマイズ */
 .sw-label { font-size: .8rem; opacity: .55; margin-bottom: 12px; }
 .swatches { display: flex; gap: 12px; flex-wrap: wrap; }
 .swatch { width: 40px; height: 40px; border-radius: 50%; border: none; cursor: pointer; transition: transform .15s; }
 .swatch:hover { transform: scale(1.08); }
-.swatch.on { box-shadow: 0 0 0 3px var(--panel-light), 0 0 0 5px #323232; }
-body.dark .swatch.on { box-shadow: 0 0 0 3px var(--panel-dark), 0 0 0 5px #e8e8e8; }
+.swatch.on { outline: 2px solid #323232; outline-offset: 3px; }
+body.dark .swatch.on { outline-color: #e8e8e8; }
 .sw-label.sp { margin-top: 22px; }
 .trow {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -343,6 +349,145 @@ body.dark .more-card { background: var(--panel-dark); }
 .feat-cta { text-align: center; padding: 112px 20px 72px; max-width: 760px; margin: 0 auto; }
 .feat-cta p { font-size: .92rem; opacity: .55; margin-bottom: 32px; line-height: 1.8; }
 
+/* 暗記カード: わかった / まだ と、おわりの理解度 */
+.fc-judge {
+  position: absolute; left: 0; right: 0; bottom: 46px; display: flex; justify-content: center; gap: 10px;
+  opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s;
+}
+.fc-judge.show { opacity: 1; visibility: visible; }
+.fc-jbtn {
+  min-width: 96px; padding: 9px 20px; border: none; border-radius: 999px; cursor: pointer;
+  font: inherit; font-size: .85rem; background: rgba(255,255,255,.1); color: rgba(255,255,255,.75);
+  transition: background .2s, color .2s;
+}
+.fc-jbtn:hover { background: rgba(255,255,255,.18); color: #fff; }
+.fc-jbtn.known { background: var(--primary-color); color: #fff; }
+.fc-jbtn.known:hover { background: var(--primary-hover); }
+.fc-end-title { font-size: 1rem; }
+.fc-pct { font-size: 2.4rem; font-weight: 300; line-height: 1; font-variant-numeric: tabular-nums; }
+.fc-pct small { font-size: 1rem; margin-left: 2px; }
+.fc-bar { width: 220px; max-width: 70%; height: 8px; border-radius: 999px; background: rgba(255,255,255,.16); overflow: hidden; }
+.fc-bar span { display: block; height: 100%; border-radius: 999px; background: var(--primary-color); }
+.fc-counts { display: flex; gap: 16px; font-size: .82rem; opacity: .7; }
+.fc-end-btns { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; min-width: 220px; }
+.fc-end-btns .pbtn { padding: 10px 22px; font-size: .86rem; }
+.fc-end-btns .pbtn[hidden] { display: none; }
+.pbtn.fc-sub, body.dark .pbtn.fc-sub { background: rgba(255,255,255,.12); color: #fff; }
+
+/* ── 目的から探す ── */
+.purpose { max-width: 900px; margin: 0 auto; padding: 104px 20px 0; scroll-margin-top: 24px; }
+.purpose-head { text-align: center; margin-bottom: 32px; }
+.purpose-head p { font-size: .92rem; opacity: .6; line-height: 1.9; margin-top: 10px; }
+.purpose-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.purpose-card {
+  display: flex; flex-direction: column; gap: 6px; padding: 22px 22px 20px; border-radius: 24px;
+  background: var(--panel-light); transition: background .2s;
+}
+body.dark .purpose-card { background: var(--panel-dark); }
+.purpose-card:hover { background: var(--panel-light-hover); }
+body.dark .purpose-card:hover { background: var(--panel-dark-2); }
+.purpose-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.purpose-num { font-size: .78rem; letter-spacing: 1px; opacity: .4; font-variant-numeric: tabular-nums; }
+.purpose-name { font-size: 1.15rem; }
+.purpose-desc { font-size: .84rem; line-height: 1.7; opacity: .65; word-break: auto-phrase; }
+.purpose-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: auto; padding-top: 10px; }
+.purpose-tags span { padding: 3px 10px; border-radius: 999px; font-size: .72rem; background: var(--bg-light); }
+body.dark .purpose-tags span { background: var(--bg-dark); }
+
+/* ── 目的ごとの見出し ── */
+.group-head { max-width: 760px; margin: 136px auto 0; padding: 0 20px; text-align: center; scroll-margin-top: 84px; }
+.group-num {
+  display: inline-block; padding: 4px 14px; margin-bottom: 14px; border-radius: 999px;
+  font-size: .78rem; letter-spacing: 1px; font-variant-numeric: tabular-nums;
+  background: var(--primary-color); color: #fff;
+}
+body.dark .group-num { background: var(--primary-color-dark); }
+.group-title { font-size: clamp(1.7rem, 5vw, 2.2rem); font-weight: 400; letter-spacing: 1px; margin-bottom: 12px; }
+.group-lede { font-size: .95rem; line-height: 1.9; opacity: .62; word-break: auto-phrase; }
+.group-head + .feat-sec { padding-top: 56px; }
+.group-head + .more { padding-top: 40px; }
+
+/* ── 目的ごとの、小さな機能 ── */
+.mini-grid { max-width: 900px; margin: 0 auto; padding: 64px 20px 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.mini-card { padding: 20px 24px; border-radius: 24px; background: var(--panel-light); }
+body.dark .mini-card { background: var(--panel-dark); }
+.mini-card h4 { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: .95rem; font-weight: 400; }
+.mini-card p { font-size: .84rem; line-height: 1.8; opacity: .7; }
+
+/* 積み上げカレンダー(アプリと同じ作り) */
+.hm-card { padding: 16px 16px 14px; --hm-color: var(--primary-color); --hm-cell: 11px; }
+body.dark .hm-card { --hm-color: var(--primary-color-dark); }
+.hm-body { display: flex; gap: 6px; }
+.hm-days {
+  display: grid; grid-template-rows: 14px repeat(7, var(--hm-cell)); gap: 3px; flex-shrink: 0;
+  font-size: .62rem; line-height: var(--hm-cell); opacity: .5;
+}
+.hm-scroll { flex: 1; min-width: 0; overflow-x: auto; padding: 2px; margin: -2px; scrollbar-width: none; }
+.hm-scroll::-webkit-scrollbar { display: none; }
+.hm-grid {
+  display: grid; grid-template-rows: 14px repeat(7, var(--hm-cell)); grid-auto-flow: column;
+  grid-auto-columns: var(--hm-cell); gap: 3px; width: max-content; margin-left: auto;
+}
+.hm-month { grid-row: 1; font-size: .62rem; line-height: 14px; white-space: nowrap; opacity: .5; }
+.hm-cell {
+  display: block; position: relative; width: var(--hm-cell); height: var(--hm-cell); padding: 0; border: none;
+  border-radius: 3px; background: rgba(128,128,128,.14); cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.hm-cell::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--hm-color); opacity: 0; }
+.hm-cell.lv1::before { opacity: .28; }
+.hm-cell.lv2::before { opacity: .5; }
+.hm-cell.lv3::before { opacity: .75; }
+.hm-cell.lv4::before { opacity: 1; }
+.hm-cell.is-future { visibility: hidden; pointer-events: none; }
+.hm-cell.is-today { outline: 1.5px solid var(--hm-color); }
+.hm-cell.is-selected { outline: 2px solid var(--hm-color); z-index: 1; }
+.hm-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; min-height: 1.2em; font-size: .74rem; }
+.hm-info { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: .7; font-variant-numeric: tabular-nums; }
+.hm-legend { display: flex; align-items: center; gap: 3px; flex-shrink: 0; font-size: .64rem; }
+.hm-legend span { margin: 0 3px; opacity: .5; }
+.hm-legend .hm-cell { --hm-cell: 10px; cursor: default; }
+.hm-summary {
+  display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 14px; padding-top: 12px;
+  border-top: 1px solid rgba(128,128,128,.14); text-align: center;
+}
+.hm-lbl { font-size: .72rem; opacity: .7; margin-bottom: 4px; }
+.hm-val { font-size: 1.02rem; font-variant-numeric: tabular-nums; }
+
+/* 教材(アプリと同じ作り) */
+.bk-list { display: flex; flex-direction: column; gap: 10px; }
+.bk-card { padding: 14px 18px 16px; border-radius: 24px; background: var(--bg-light); transition: background .3s; }
+body.dark .bk-card { background: var(--bg-dark); }
+.bk-head { display: flex; align-items: center; gap: 8px; }
+.bk-name { flex: 1; min-width: 0; font-size: .95rem; font-weight: 500; line-height: 1.4; }
+.bk-pct { flex-shrink: 0; font-size: 1.05rem; color: var(--primary-color); font-variant-numeric: tabular-nums; }
+body.dark .bk-pct { color: var(--primary-color-dark); }
+.bk-bar { height: 8px; margin: 8px 0 12px; border-radius: 999px; background: rgba(128,128,128,.16); overflow: hidden; }
+.bk-bar span { display: block; height: 100%; border-radius: 999px; background: var(--primary-color); transition: width .25s cubic-bezier(.2,.8,.2,1); }
+body.dark .bk-bar span { background: var(--primary-color-dark); }
+.bk-meta { display: flex; align-items: center; gap: 10px; font-size: .82rem; font-variant-numeric: tabular-nums; }
+.bk-count { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.bk-done { min-width: 3.4em; padding: 3px 8px; border-radius: 999px; text-align: center; font-size: .92rem; font-weight: 500; background: var(--panel-light); }
+body.dark .bk-done { background: var(--panel-dark); }
+.bk-today { font-size: .78rem; white-space: nowrap; color: var(--primary-color); }
+body.dark .bk-today { color: var(--primary-color-dark); }
+.bk-strip { display: flex; align-items: flex-end; gap: 2px; height: 24px; margin-left: auto; flex-shrink: 0; }
+.bk-strip span { width: 4px; border-radius: 999px; background: var(--primary-color); opacity: .6; transition: height .25s; }
+body.dark .bk-strip span { background: var(--primary-color-dark); }
+.bk-strip span.is-zero { background: rgba(128,128,128,.35); }
+.bk-strip span.is-today:not(.is-zero) { opacity: 1; }
+.bk-pace { margin-top: 10px; min-height: 1.5em; font-size: .78rem; line-height: 1.5; opacity: .7; font-variant-numeric: tabular-nums; }
+.bk-steps { display: flex; gap: 6px; margin-top: 12px; }
+.bk-step {
+  flex: 1 1 0; height: 34px; padding: 0; border: none; border-radius: 999px; cursor: pointer;
+  font: inherit; font-size: .86rem; color: inherit; font-variant-numeric: tabular-nums;
+  background: var(--panel-light); transition: background .2s;
+}
+body.dark .bk-step { background: var(--panel-dark); }
+.bk-step:hover { background: var(--panel-light-hover); }
+body.dark .bk-step:hover { background: var(--panel-dark-2); }
+.bk-step.is-back { flex: 0 0 48px; opacity: .65; }
+.bk-card.is-finished .bk-name, .bk-card.is-finished .bk-meta { opacity: .65; }
+
 /* スクロールで出てきたときに、ふわっと表示 */
 .js-reveal .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
 .js-reveal .reveal.in { opacity: 1; transform: none; }
@@ -351,13 +496,20 @@ body.dark .more-card { background: var(--panel-dark); }
   .feat-sec { grid-template-columns: 1fr; gap: 28px; padding-top: 72px; }
   .feat-sec.flip .feat-text { order: 0; }
   .feat-facts { grid-template-columns: repeat(2, 1fr); }
-  .more-grid { grid-template-columns: 1fr; }
+  .more-grid, .mini-grid { grid-template-columns: 1fr; }
+  .purpose-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .purpose-card { padding: 18px 16px 16px; }
+  .group-head { margin-top: 112px; }
+  .group-head + .feat-sec { padding-top: 40px; }
+  .mini-grid { padding-top: 48px; }
   /* 右上のテーマボタンと重ならないように */
   .feat-jump-wrap { padding: 20px 84px 12px 16px; }
   .feat-jump { justify-content: flex-start; }
 }
 @media (max-width: 480px) {
   .g-stat-value { font-size: .92rem; }
+  .hm-val { font-size: .9rem; white-space: nowrap; }
+  .hm-foot { flex-wrap: wrap; gap: 6px 12px; }
 }
 </style>
 </head>
@@ -390,15 +542,16 @@ body.dark .more-card { background: var(--panel-dark); }
   <p><img class="hero-logo" id="heroLogo" src="https://tsumiki.app/tsumiki_logo.svg" alt="ツミキapp"></p>
   <p class="hero-sub">
     開いてボタンを押せば、そのまま記録がはじまります。<br>
-    タイマー/音楽/ToDo/統計/積み木/暗記カードを、ひとつのページで。
+    集中する、振り返る、計画する、覚える。<br>
+    勉強に使うものを、ひとつのページに。
   </p>
   <div class="feat-hero-btns">
     <a href="https://tsumiki.app/" class="hero-btn">
       <svg viewBox="0 0 24 24"><polygon points="6 4 19 12 6 20 6 4"/></svg>
       アプリを使う
     </a>
-    <a href="#timer" class="ghost-btn">
-      機能を見る
+    <a href="#purpose" class="ghost-btn">
+      目的から探す
       <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
     </a>
   </div>
@@ -411,37 +564,90 @@ body.dark .more-card { background: var(--panel-dark); }
   <div class="feat-fact"><div class="feat-fact-val">17+</div><div class="feat-fact-lbl">フォント</div></div>
 </div>
 
-<!-- ページ内の目次 -->
-<div class="feat-jump-wrap">
-  <nav class="feat-jump" id="featJump" aria-label="機能の一覧">
-    <a href="#timer">タイマー</a>
-    <a href="#music">音楽</a>
-    <a href="#todo">ToDo</a>
-    <a href="#stats">統計</a>
-    <a href="#tsumiki">積み木</a>
-    <a href="#flashcard">暗記カード</a>
-    <a href="#custom">カスタマイズ</a>
-    <a href="#more">その他</a>
+<!-- ===== 目的から探す ===== -->
+<section class="purpose" id="purpose">
+  <div class="purpose-head reveal">
+    <h2 class="section-title" style="margin-bottom:0;">目的から探す</h2>
+    <p>やりたいことを選ぶと、その機能のところへ移ります。</p>
+  </div>
+  <div class="purpose-grid">
+    <a class="purpose-card reveal" href="#focus">
+      <span class="purpose-top"><span class="feat-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span class="purpose-num">01</span></span>
+      <span class="purpose-name">集中する</span>
+      <span class="purpose-desc">時間をはかって、好きな曲を流す。</span>
+      <span class="purpose-tags"><span>タイマー</span><span>音楽</span></span>
+    </a>
+    <a class="purpose-card reveal" href="#review">
+      <span class="purpose-top"><span class="feat-icon"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span><span class="purpose-num">02</span></span>
+      <span class="purpose-name">振り返る</span>
+      <span class="purpose-desc">がんばった時間を、グラフと積み木で。</span>
+      <span class="purpose-tags"><span>統計</span><span>積み上げカレンダー</span><span>積み木</span></span>
+    </a>
+    <a class="purpose-card reveal" href="#plan">
+      <span class="purpose-top"><span class="feat-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><span class="purpose-num">03</span></span>
+      <span class="purpose-name">計画する</span>
+      <span class="purpose-desc">やることと、参考書の残りを見通す。</span>
+      <span class="purpose-tags"><span>ToDo</span><span>教材</span><span>カレンダー</span></span>
+    </a>
+    <a class="purpose-card reveal" href="#memorize">
+      <span class="purpose-top"><span class="feat-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><line x1="7" y1="10" x2="17" y2="10"/><line x1="7" y1="14" x2="13" y2="14"/></svg></span><span class="purpose-num">04</span></span>
+      <span class="purpose-name">覚える</span>
+      <span class="purpose-desc">カードをめくって、すき間時間に。</span>
+      <span class="purpose-tags"><span>暗記カード</span></span>
+    </a>
+    <a class="purpose-card reveal" href="#customize">
+      <span class="purpose-top"><span class="feat-icon"><svg viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r="2"/><circle cx="17.5" cy="10.5" r="2"/><circle cx="8.5" cy="7.5" r="2"/><circle cx="6.5" cy="12.5" r="2"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.5-.7 1.5-1.5 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.8.7-1.5 1.5-1.5H16c3.3 0 6-2.7 6-6 0-4.9-4.5-8.8-10-8.8z"/></svg></span><span class="purpose-num">05</span></span>
+      <span class="purpose-name">自分好みにする</span>
+      <span class="purpose-desc">色も、文字も、背景も、表示するものも。</span>
+      <span class="purpose-tags"><span>テーマ</span><span>背景</span><span>フォント</span></span>
+    </a>
+    <a class="purpose-card reveal" href="#safe">
+      <span class="purpose-top"><span class="feat-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></span><span class="purpose-num">06</span></span>
+      <span class="purpose-name">安心して使う</span>
+      <span class="purpose-desc">記録は端末の中。登録もいりません。</span>
+      <span class="purpose-tags"><span>保存</span><span>引っ越し</span><span>オフライン</span></span>
+    </a>
+  </div>
+</section>
+
+<!-- ページ内の目次(目的の一覧を過ぎると上に出る) -->
+<div class="feat-jump-wrap" id="featJumpWrap">
+  <nav class="feat-jump" id="featJump" aria-label="目的の一覧">
+    <a href="#focus">集中する</a>
+    <a href="#review">振り返る</a>
+    <a href="#plan">計画する</a>
+    <a href="#memorize">覚える</a>
+    <a href="#customize">自分好みに</a>
+    <a href="#safe">安心</a>
   </nav>
 </div>
 
-<!-- ===== 1. タイマー ===== -->
+<!-- ================= 01 集中する ================= -->
+<header class="group-head reveal" id="focus">
+  <div class="group-num">01</div>
+  <h2 class="group-title">集中する</h2>
+  <p class="group-lede">時間をはかって、好きな曲を流す。<br>机に向かったら、まずはここから。</p>
+</header>
+
+<!-- タイマー -->
 <section class="feat-sec" id="timer">
   <div class="feat-text reveal">
     <div class="feat-eyebrow">
       <span class="feat-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><polyline points="12 9 12 13 14.5 15"/><line x1="10" y1="2" x2="14" y2="2"/></svg></span>
-      01 — タイマー
+      タイマー
     </div>
-    <h2 class="feat-title">ボタンひとつで、<span class="accent">記録がはじまる。</span></h2>
+    <h3 class="feat-title">ボタンひとつで、<span class="accent">記録がはじまる。</span></h3>
     <p class="feat-desc">
       「勉強開始」を押すと計測がはじまり、「終了」で記録に残ります。<br>
       ページを閉じても時間は進み続けます。
     </p>
     <ul class="feat-list">
       <li>フォーカスモードで、集中と休憩をくり返せる</li>
-      <li>一時停止と再開</li>
       <li>グループを選んで、教科ごとに記録を分けられる</li>
-      <li>自動停止や、全画面の大きな時計表示も</li>
+      <li>終えたあとでも「このセッションを続ける」で再開できる</li>
+      <li>終えるときに、やったことを一言メモ(設定でオン)</li>
+      <li>目標を決めると、タイマーのまわりのリングで進み具合が分かる</li>
+      <li>全画面の大きな時計、自動停止、計測中は画面を消さない設定も</li>
     </ul>
   </div>
   <div class="demo t-demo reveal">
@@ -460,23 +666,23 @@ body.dark .more-card { background: var(--panel-dark); }
   </div>
 </section>
 
-<!-- ===== 2. 音楽 ===== -->
+<!-- 音楽 -->
 <section class="feat-sec flip" id="music">
   <div class="feat-text reveal">
     <div class="feat-eyebrow">
       <span class="feat-icon"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
-      02 — 音楽
+      音楽
     </div>
-    <h2 class="feat-title">手元の曲を、<span class="accent">流しながら。</span></h2>
+    <h3 class="feat-title">手元の曲を、<span class="accent">流しながら。</span></h3>
     <p class="feat-desc">
       音楽ファイルを追加すれば、そのまま再生できます。<br>
-      設定でオンにすると、YouTubeの動画もURLで追加できます。
+      設定でオンにすると、YouTubeの動画やSpotifyも追加できます。
     </p>
     <ul class="feat-list">
       <li>mp3 / wav / flac / m4a / aac / ogg / webm、mp4などの動画</li>
       <li>プレイリストを分けて保存</li>
       <li>ループとシャッフル</li>
-      <li>ほかのページでも操作できるミニプレイヤー</li>
+      <li>ほかのページでも操作できるミニプレイヤー。動画だけの小さな「最小モード」も</li>
     </ul>
   </div>
   <div class="demo reveal">
@@ -510,54 +716,41 @@ body.dark .more-card { background: var(--panel-dark); }
   </div>
 </section>
 
-<!-- ===== 3. ToDo ===== -->
-<section class="feat-sec" id="todo">
-  <div class="feat-text reveal">
-    <div class="feat-eyebrow">
-      <span class="feat-icon"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
-      03 — ToDo
-    </div>
-    <h2 class="feat-title">やることを、<span class="accent">リストにしておく。</span></h2>
-    <p class="feat-desc">
-      入力して追加し、終わったらチェックを付けるだけ。<br>
-      文字の後ろの点は優先度で、色で高/通常/低が分かります。
-    </p>
-    <ul class="feat-list">
-      <li>繰り返し(毎日/曜日/日にち)</li>
-      <li>決めた時刻に通知</li>
-      <li>日付を決めると予定としてカレンダーに出る(祝日も表示)</li>
-      <li>優先度の色は好きな色に変えられる</li>
-    </ul>
+<div class="mini-grid">
+  <div class="mini-card reveal">
+    <h4><span class="feat-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/></svg></span>朝・昼・夜のひと言</h4>
+    <p>タイマーが止まっているあいだ、時間帯に合わせた一言が出ます。設定でオフにもできます。</p>
   </div>
-  <div class="demo reveal">
-    <div id="tdItems"></div>
-    <div class="td-legend">
-      <span class="td-high"><i class="td-dot"></i>高</span>
-      <span class="td-normal"><i class="td-dot"></i>通常</span>
-      <span class="td-low"><i class="td-dot"></i>低</span>
-    </div>
-    <div class="demo-note">※ 押すとチェックできます</div>
+  <div class="mini-card reveal">
+    <h4><span class="feat-icon"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>通知で知らせる</h4>
+    <p>集中と休憩の切り替えや自動停止を、ブラウザ通知や通知音で知らせます。</p>
   </div>
-</section>
+</div>
 
-<!-- ===== 4. 統計 ===== -->
-<section class="feat-sec flip" id="stats">
+<!-- ================= 02 振り返る ================= -->
+<header class="group-head reveal" id="review">
+  <div class="group-num">02</div>
+  <h2 class="group-title">振り返る</h2>
+  <p class="group-lede">毎日の勉強が、グラフと積み木になって残ります。<br>続けてきたことが、目に見えます。</p>
+</header>
+
+<!-- 統計 -->
+<section class="feat-sec" id="stats">
   <div class="feat-text reveal">
     <div class="feat-eyebrow">
       <span class="feat-icon"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
-      04 — 統計
+      統計
     </div>
-    <h2 class="feat-title">記録を、<span class="accent">グラフで振り返る。</span></h2>
+    <h3 class="feat-title">記録を、<span class="accent">グラフで振り返る。</span></h3>
     <p class="feat-desc">
       週/月/年/全期間を切り替えて見られます。<br>
       ‹ › で前の期間にも戻れます。グラフは自作で、テーマカラーで描かれます。
     </p>
     <ul class="feat-list">
-      <li>合計/1日平均/1日最長</li>
-      <li>平均は点線で表示</li>
-      <li>総勉強時間/連続日数/グループごとの時間</li>
-      <li>1日の記録をタイムラインで確認</li>
-      <li>1年分を日ごとの濃さで見る積み上げカレンダー</li>
+      <li>合計/1日平均/1日最長。平均は点線で表示</li>
+      <li>グループごとの時間と、全体のうちの割合(期間も選べる)</li>
+      <li>棒を押すと、その日の記録をタイムラインで確認</li>
+      <li>「今週」では、1日ごとの積み木の塔と目標の線</li>
     </ul>
   </div>
   <div class="demo reveal">
@@ -579,22 +772,61 @@ body.dark .more-card { background: var(--panel-dark); }
   </div>
 </section>
 
-<!-- ===== 5. 積み木 ===== -->
+<!-- 積み上げカレンダー -->
+<section class="feat-sec flip" id="heatmap">
+  <div class="feat-text reveal">
+    <div class="feat-eyebrow">
+      <span class="feat-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+      積み上げカレンダー
+    </div>
+    <h3 class="feat-title">1年分を、<span class="accent">マスの濃さで。</span></h3>
+    <p class="feat-desc">
+      日ごとの勉強時間を、テーマカラーの濃さで1年分並べます。<br>
+      マスを押すと、その日に何時間やったかが分かります。
+    </p>
+    <ul class="feat-list">
+      <li>濃さは、自分の記録の中での多さで決まる</li>
+      <li>この1年の合計/勉強した日/最長の連続</li>
+      <li>統計のページで見られる</li>
+    </ul>
+  </div>
+  <div class="demo reveal">
+    <div class="demo-surface hm-card" id="hmCard">
+      <div class="hm-body">
+        <div class="hm-days" aria-hidden="true"><span></span><span></span><span>月</span><span></span><span>水</span><span></span><span>金</span><span></span></div>
+        <div class="hm-scroll" id="hmScroll"><div class="hm-grid" id="hmGrid" role="group" aria-label="積み上げカレンダー"></div></div>
+      </div>
+      <div class="hm-foot">
+        <div class="hm-info" id="hmInfo" aria-live="polite"></div>
+        <div class="hm-legend" aria-hidden="true"><span>少ない</span><i class="hm-cell"></i><i class="hm-cell lv1"></i><i class="hm-cell lv2"></i><i class="hm-cell lv3"></i><i class="hm-cell lv4"></i><span>多い</span></div>
+      </div>
+      <div class="hm-summary">
+        <div><div class="hm-lbl">この1年</div><div class="hm-val" id="hmTotal"></div></div>
+        <div><div class="hm-lbl">勉強した日</div><div class="hm-val" id="hmDays"></div></div>
+        <div><div class="hm-lbl">最長の連続</div><div class="hm-val" id="hmBest"></div></div>
+      </div>
+    </div>
+    <div class="demo-note">※ マスを押すと時間が出ます。横にずらすと前の月も(数字はデモ用)</div>
+  </div>
+</section>
+
+<!-- 積み木 -->
 <section class="feat-sec" id="tsumiki">
   <div class="feat-text reveal">
     <div class="feat-eyebrow">
       <span class="feat-icon"><svg viewBox="0 0 24 24"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7L12 2.5z"/><path d="M3.5 7 12 11.5 20.5 7"/><path d="M12 11.5V21.5"/></svg></span>
-      05 — 積み木
+      積み木
     </div>
-    <h2 class="feat-title">30分ごとに、<span class="accent">積み木がひとつ。</span></h2>
+    <h3 class="feat-title">30分ごとに、<span class="accent">積み木がひとつ。</span></h3>
     <p class="feat-desc">
       勉強した時間に合わせて、積み木が積み上がっていきます。<br>
       統計のページから開けます。
     </p>
     <ul class="feat-list">
-      <li>総勉強時間から自動で積まれる</li>
-      <li>同じ数なら、いつも同じ形の山</li>
-      <li>テーマカラーに合わせて色が変わる</li>
+      <li>勉強を終えるたびに、増えた積み木が山の上に落ちてくる</li>
+      <li>同じ数なら、いつも同じ形の山。左右にずらすと360°回せる</li>
+      <li>テーマカラーに合わせて色が変わる。グループごとの色分けも</li>
+      <li>山と今日の勉強時間を、共有用の画像にできる</li>
     </ul>
   </div>
   <div class="demo k-demo reveal">
@@ -606,23 +838,116 @@ body.dark .more-card { background: var(--panel-dark); }
   </div>
 </section>
 
-<!-- ===== 6. 暗記カード ===== -->
-<section class="feat-sec flip" id="flashcard">
+<div class="mini-grid">
+  <div class="mini-card reveal">
+    <h4><span class="feat-icon"><svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></span>記録のリスト</h4>
+    <p>記録は日ごとにまとめて、その日の合計といっしょに並びます。検索や、あとから直すこともできます。</p>
+  </div>
+  <div class="mini-card reveal">
+    <h4><span class="feat-icon"><svg viewBox="0 0 24 24"><rect x="4" y="13" width="4" height="7" rx="1"/><rect x="10" y="8" width="4" height="12" rx="1"/><rect x="16" y="4" width="4" height="16" rx="1"/></svg></span>今週</h4>
+    <p>1日ごとの積み木の塔で、今週の勉強をひと目で。先週とくらべたり、前の週に戻ったりもできます。</p>
+  </div>
+</div>
+
+<!-- ================= 03 計画する ================= -->
+<header class="group-head reveal" id="plan">
+  <div class="group-num">03</div>
+  <h2 class="group-title">計画する</h2>
+  <p class="group-lede">今日やること、これからの予定、参考書の残り。<br>先のことまで見通せます。</p>
+</header>
+
+<!-- ToDo -->
+<section class="feat-sec" id="todo">
+  <div class="feat-text reveal">
+    <div class="feat-eyebrow">
+      <span class="feat-icon"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+      ToDo
+    </div>
+    <h3 class="feat-title">やることを、<span class="accent">リストにしておく。</span></h3>
+    <p class="feat-desc">
+      入力して追加し、終わったらチェックを付けるだけ。<br>
+      日付を決めたToDoは、予定としてカレンダーに出ます。
+    </p>
+    <ul class="feat-list">
+      <li>文字の後ろの点は優先度。色で高/通常/低が分かる(色は変えられる)</li>
+      <li>繰り返し(毎日/曜日/日にち)</li>
+      <li>時刻を決めて通知。アプリを閉じていても届く設定も</li>
+      <li>日付を決めると、予定としてカレンダーに出る(祝日も表示)</li>
+      <li>タイマーの下に、今日の残りのタスクを出せる</li>
+    </ul>
+  </div>
+  <div class="demo reveal">
+    <div id="tdItems"></div>
+    <div class="td-legend">
+      <span class="td-high"><i class="td-dot"></i>高</span>
+      <span class="td-normal"><i class="td-dot"></i>通常</span>
+      <span class="td-low"><i class="td-dot"></i>低</span>
+    </div>
+    <div class="demo-note">※ 押すとチェックできます</div>
+  </div>
+</section>
+
+<!-- 教材 -->
+<section class="feat-sec flip" id="books">
+  <div class="feat-text reveal">
+    <div class="feat-eyebrow">
+      <span class="feat-icon"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+      教材
+    </div>
+    <h3 class="feat-title">参考書の残りと、<span class="accent">終わる日の目安。</span></h3>
+    <p class="feat-desc">
+      参考書や問題集を登録して、どこまで進んだかを記録します。<br>
+      最近のペースから、いつごろ終わるかが分かります。
+    </p>
+    <ul class="feat-list">
+      <li>数え方はページ/問/章/語から選べる</li>
+      <li>最近14日の進みを、小さなグラフで</li>
+      <li>目標の日を決めると、1日にどれだけ進めればいいかが分かる</li>
+      <li>目標の日がなければ、受験の日に合わせる</li>
+    </ul>
+  </div>
+  <div class="demo reveal">
+    <div id="bkList" class="bk-list"></div>
+    <div class="demo-note">※ ＋のボタンで進めてみよう</div>
+  </div>
+</section>
+
+<div class="mini-grid">
+  <div class="mini-card reveal">
+    <h4><span class="feat-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>カレンダー</h4>
+    <p>メニューにカレンダーのページを出せます。今日の予定とこれからの予定が、ひと目で分かります。</p>
+  </div>
+  <div class="mini-card reveal">
+    <h4><span class="feat-icon"><svg viewBox="0 0 24 24"><path d="M4 22V4"/><path d="M4 4h13l-2.5 4L17 12H4"/></svg></span>受験カウントダウン</h4>
+    <p>「受験まで あと○日」を、タイマーの下や全画面に出せます。名前も変えられます。</p>
+  </div>
+</div>
+
+<!-- ================= 04 覚える ================= -->
+<header class="group-head reveal" id="memorize">
+  <div class="group-num">04</div>
+  <h2 class="group-title">覚える</h2>
+  <p class="group-lede">覚えたいことはカードにして、<br>すき間の時間にめくります。</p>
+</header>
+
+<!-- 暗記カード -->
+<section class="feat-sec" id="flashcard">
   <div class="feat-text reveal">
     <div class="feat-eyebrow">
       <span class="feat-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><line x1="7" y1="10" x2="17" y2="10"/><line x1="7" y1="14" x2="13" y2="14"/></svg></span>
-      06 — 暗記カード
+      暗記カード
     </div>
-    <h2 class="feat-title">めくって、<span class="accent">覚える。</span></h2>
+    <h3 class="feat-title">めくって、<span class="accent">覚える。</span></h3>
     <p class="feat-desc">
       デッキを作って、カードをめくりながら覚えます。<br>
-      タップでめくり、もう一度タップかスワイプで次のカードへ。
+      答えを見たら「わかった」か「まだ」。最後に理解度が出ます。
     </p>
     <ul class="feat-list">
       <li>表と裏のあるカード、表だけのメモカード</li>
-      <li>「1〜9 × 1〜9」のような式から、毎回ちがう計算問題を出題</li>
       <li>表にも裏にも画像をつけられる</li>
-      <li>シャッフルして出題</li>
+      <li>「1〜9 × 1〜9」のような式から、毎回ちがう計算問題を出題</li>
+      <li>「まだ」のカードだけを、もう一度</li>
+      <li>ExcelやQuizletから、まとめて貼り付けて追加</li>
     </ul>
   </div>
   <div class="demo reveal">
@@ -634,35 +959,52 @@ body.dark .more-card { background: var(--panel-dark); }
           <div class="fc-face fc-back" id="fcBack"></div>
         </div>
       </div>
+      <div class="fc-judge" id="fcJudge">
+        <button type="button" class="fc-jbtn" data-known="0">まだ</button>
+        <button type="button" class="fc-jbtn known" data-known="1">わかった</button>
+      </div>
       <div class="fc-end" id="fcEnd" hidden>
-        <div>おつかれさまでした</div>
-        <div>3枚のカードを見ました</div>
-        <button type="button" class="pbtn" id="fcAgain">もう一度</button>
+        <div class="fc-end-title" id="fcEndTitle">おつかれさまでした</div>
+        <div class="fc-pct"><span id="fcPct">0</span><small>%</small></div>
+        <div class="fc-bar" aria-hidden="true"><span id="fcBar"></span></div>
+        <div class="fc-counts" id="fcCounts"></div>
+        <div class="fc-end-btns">
+          <button type="button" class="pbtn" id="fcRetry">まだのカードをもう一度</button>
+          <button type="button" class="pbtn fc-sub" id="fcAgain">もう一度</button>
+        </div>
       </div>
       <div class="fc-hint" id="fcHint">タップでめくる</div>
     </div>
-    <div class="demo-note">※ 横にスワイプすると飛ばせます</div>
+    <div class="demo-note">※ めくったあとは、右にスワイプで「わかった」、左で「まだ」</div>
   </div>
 </section>
 
-<!-- ===== 7. カスタマイズ ===== -->
-<section class="feat-sec" id="custom">
+<!-- ================= 05 自分好みにする ================= -->
+<header class="group-head reveal" id="customize">
+  <div class="group-num">05</div>
+  <h2 class="group-title">自分好みにする</h2>
+  <p class="group-lede">色も、文字も、背景も。<br>毎日開きたくなる、自分だけの画面に。</p>
+</header>
+
+<!-- カスタマイズ -->
+<section class="feat-sec flip" id="custom">
   <div class="feat-text reveal">
     <div class="feat-eyebrow">
       <span class="feat-icon"><svg viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r="2"/><circle cx="17.5" cy="10.5" r="2"/><circle cx="8.5" cy="7.5" r="2"/><circle cx="6.5" cy="12.5" r="2"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.5-.7 1.5-1.5 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.8.7-1.5 1.5-1.5H16c3.3 0 6-2.7 6-6 0-4.9-4.5-8.8-10-8.8z"/></svg></span>
-      07 — カスタマイズ
+      カスタマイズ
     </div>
-    <h2 class="feat-title">使わないものは、<span class="accent">隠せる。</span></h2>
+    <h3 class="feat-title">使わないものは、<span class="accent">隠せる。</span></h3>
     <p class="feat-desc">
       テーマカラーは7色。色あいを選べるカスタムもあり、ダークモードにも対応しています。<br>
       色を押すと、このページの色も同じように変わります。
     </p>
     <ul class="feat-list">
+      <li>好きな画像を背景に。勉強するほど見えてくる「積み木でひらく」も</li>
+      <li>背景の画像から、テーマの色をそろえられる</li>
       <li>フォントは17種類以上。日本語と英数字を別々に選べる</li>
-      <li>エディターモードで、画面を押して表示を切り替え</li>
+      <li>角の形(丸 / ドット)やアイコンの描き方も選べる</li>
+      <li>エディターモードで、画面を押してその場で表示を切り替え</li>
       <li>メニューの位置(上 / 上に固定 / 下に固定)と並び順</li>
-      <li>好きな画像を背景にできる(この端末の中だけに保存)</li>
-      <li>設定は検索できる</li>
     </ul>
   </div>
   <div class="demo reveal">
@@ -677,35 +1019,35 @@ body.dark .more-card { background: var(--panel-dark); }
     <div class="demo-note">※ 押して切り替えてみよう(右上のボタンでダークモードも)</div>
   </div>
 </section>
-<!-- ===== 8. その他 ===== -->
+
+<!-- ================= 06 安心して使う ================= -->
+<header class="group-head reveal" id="safe">
+  <div class="group-num">06</div>
+  <h2 class="group-title">安心して使う</h2>
+  <p class="group-lede">無料で、登録もいりません。<br>記録はあなたの端末の中に残ります。</p>
+</header>
+
 <section class="more" id="more">
-  <div class="more-head reveal">
-    <h2 class="section-title" style="margin-bottom:0;">その他の機能</h2>
-  </div>
   <div class="more-grid">
+    <div class="more-card reveal">
+      <h3><span class="feat-icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="3"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>記録はこの端末に保存</h3>
+      <p>サーバーには送りません。エクスポートとインポートで、バックアップもできます。</p>
+    </div>
+    <div class="more-card reveal">
+      <h3><span class="feat-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><line x1="14" y1="14" x2="14" y2="14.01"/><line x1="21" y1="14" x2="21" y2="21"/><line x1="14" y1="21" x2="17.5" y2="21"/><line x1="17.5" y1="14" x2="17.5" y2="17.5"/></svg></span>QRコードでスマホへ</h3>
+      <p>PCのデータを、QRコードでそのままスマホへ移せます。データはQRコードの中だけで、どこにも送りません。</p>
+    </div>
+    <div class="more-card reveal">
+      <h3><span class="feat-icon"><svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></span>5分以内なら元に戻せる</h3>
+      <p>消したり、インポートで上書きしたりしても、5分以内なら元に戻せます。</p>
+    </div>
     <div class="more-card reveal">
       <h3><span class="feat-icon"><svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></span>再読み込みしても続きから</h3>
       <p>タイマーは止まらずに進み続けます。音楽は画面を一度押せば続きから再生されます。</p>
     </div>
     <div class="more-card reveal">
-      <h3><span class="feat-icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="3"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>記録はこの端末に保存</h3>
-      <p>サーバーには送りません。エクスポートとインポートで、バックアップや別の端末への移行ができます。</p>
-    </div>
-    <div class="more-card reveal">
       <h3><span class="feat-icon"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><line x1="11" y1="18" x2="13" y2="18"/></svg></span>ホーム画面に追加できる</h3>
-      <p>スマホのホーム画面に追加すると、アプリのように全画面で開けます。</p>
-    </div>
-    <div class="more-card reveal">
-      <h3><span class="feat-icon"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>教材</h3>
-      <p>参考書や問題集を登録して、どこまで進んだかと、終わる日の目安を確認できます。</p>
-    </div>
-    <div class="more-card reveal">
-      <h3><span class="feat-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>カレンダー</h3>
-      <p>メニューにカレンダーのページを出せます。今日の予定とこれからの予定が、ひと目で分かります。</p>
-    </div>
-    <div class="more-card reveal">
-      <h3><span class="feat-icon"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>通知</h3>
-      <p>ToDoの時刻、自動停止、集中と休憩の切り替えを、ブラウザ通知や通知音で知らせます。</p>
+      <p>スマホのホーム画面に追加すると、アプリのように全画面で開けます。ネットにつながっていなくても開けます。</p>
     </div>
     <div class="more-card reveal">
       <h3><span class="feat-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>日本語と英語</h3>
@@ -713,7 +1055,11 @@ body.dark .more-card { background: var(--panel-dark); }
     </div>
     <div class="more-card reveal">
       <h3><span class="feat-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>使い方の案内</h3>
-      <p>はじめて開いたときのチュートリアルと、<a href="https://about.tsumiki.app/help/" class="text-link">ヘルプページ</a>があります。問い合わせは <a href="mailto:info@tsumiki.app" class="text-link">info@tsumiki.app</a> まで。</p>
+      <p>はじめて開いたときのチュートリアルと、<a href="https://about.tsumiki.app/help/" class="text-link">ヘルプページ</a>があります。</p>
+    </div>
+    <div class="more-card reveal">
+      <h3><span class="feat-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H5.17L4 17.17V4z"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="13" y2="12"/></svg></span>気軽に送れるお問い合わせ</h3>
+      <p>機能のリクエストや不具合は、<a href="https://about.tsumiki.app/contact/" class="text-link">お問い合わせ</a>から。<a href="mailto:info@tsumiki.app" class="text-link">info@tsumiki.app</a> でも受け付けています。</p>
     </div>
   </div>
 </section>
@@ -784,8 +1130,28 @@ body.dark .more-card { background: var(--panel-dark); }
       jump.scrollTo({ left: current.offsetLeft - (jump.clientWidth - current.offsetWidth) / 2, behavior: reduceMotion ? 'auto' : 'smooth' });
     }
   }
-  window.addEventListener('scroll', updateJump, { passive: true });
-  updateJump();
+  // 目次は「目的から探す」を通り過ぎたら上に出す
+  var jumpWrap = document.getElementById('featJumpWrap'), purposeSec = document.getElementById('purpose');
+  function updateJumpShow() {
+    jumpWrap.classList.toggle('show', purposeSec.getBoundingClientRect().bottom < 0);
+  }
+  window.addEventListener('scroll', function () { updateJump(); updateJumpShow(); }, { passive: true });
+  updateJump(); updateJumpShow();
+
+  // デモ用の記録(日付から決まるので、何度見ても同じ)。統計と積み上げカレンダーで使う
+  var DOW = ['日', '月', '火', '水', '木', '金', '土'];
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  function addDays(d, n) { var r = new Date(d); r.setDate(r.getDate() + n); return r; }
+  function dayHours(d) {
+    if (d > today) return 0;
+    var k = d.getFullYear() * 400 + d.getMonth() * 32 + d.getDate();
+    var x = Math.sin(k * 12.9898) * 43758.5453; x -= Math.floor(x);
+    return x < 0.18 ? 0 : Math.round((0.4 + x * 2.6) * 4) / 4;
+  }
+  // アプリと同じ日付の書き方(今年なら年を省く)
+  function jpDate(d) {
+    return (d.getFullYear() !== today.getFullYear() ? d.getFullYear() + '年' : '') + (d.getMonth() + 1) + '月' + d.getDate() + '日';
+  }
 
   // ===== 1. タイマー =====
   (function () {
@@ -922,20 +1288,23 @@ body.dark .more-card { background: var(--panel-dark); }
 
   // ===== 3. ToDo =====
   (function () {
+    var REPEAT = '<svg viewBox="0 0 24 24"><path d="M17 2.5l3 3-3 3"/><path d="M4 11.5v-1a5 5 0 0 1 5-5h11"/><path d="M7 21.5l-3-3 3-3"/><path d="M20 12.5v1a5 5 0 0 1-5 5H4"/></svg>';
+    var CAL = '<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
+    var BELL = '<svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>';
+    // 日付のあるToDoは、予定としてカレンダーにも出る
     var items = [
-      { text: '英単語を50個', p: 'high', done: true, repeat: '毎日' },
-      { text: '数学ワーク P.42〜45', p: 'high', done: false },
-      { text: '理科のレポート', p: 'normal', done: false },
+      { text: '英単語を50個', p: 'high', done: true, info: [[REPEAT, '毎日']] },
+      { text: '数学ワーク P.42〜45', p: 'high', done: false, info: [[BELL, '19:00']] },
+      { text: '理科のレポート提出', p: 'normal', done: false, info: [[CAL, jpDate(addDays(today, 3))]] },
       { text: '机の片付け', p: 'low', done: false }
     ];
     var box = document.getElementById('tdItems');
-    var REPEAT = '<svg viewBox="0 0 24 24"><path d="M17 2.5l3 3-3 3"/><path d="M4 11.5v-1a5 5 0 0 1 5-5h11"/><path d="M7 21.5l-3-3 3-3"/><path d="M20 12.5v1a5 5 0 0 1-5 5H4"/></svg>';
     function render() {
       box.innerHTML = items.map(function (it, i) {
         return '<div class="td-item td-' + it.p + (it.done ? ' done' : '') + '" data-i="' + i + '">'
           + '<input type="checkbox" class="td-check" aria-label="完了"' + (it.done ? ' checked' : '') + '>'
           + '<div class="td-body"><span class="td-text">' + it.text + '<span class="td-dot"></span></span>'
-          + (it.repeat ? '<span class="td-info">' + REPEAT + it.repeat + '</span>' : '')
+          + (it.info ? '<div class="td-infos">' + it.info.map(function (x) { return '<span class="td-info">' + x[0] + x[1] + '</span>'; }).join('') + '</div>' : '')
           + '</div></div>';
       }).join('');
     }
@@ -976,16 +1345,6 @@ body.dark .more-card { background: var(--panel-dark); }
   (function () {
     var canvas = document.getElementById('gCanvas'), wrap = document.getElementById('gWrap'), tip = document.getElementById('gTip');
     var range = 'week', hover = -1, state = null;
-    var DOW = ['日', '月', '火', '水', '木', '金', '土'];
-    var today = new Date(); today.setHours(0, 0, 0, 0);
-    // デモ用の記録(日付から決まるので、何度見ても同じ)
-    function dayHours(d) {
-      if (d > today) return 0;
-      var k = d.getFullYear() * 400 + d.getMonth() * 32 + d.getDate();
-      var x = Math.sin(k * 12.9898) * 43758.5453; x -= Math.floor(x);
-      return x < 0.18 ? 0 : Math.round((0.4 + x * 2.6) * 4) / 4;
-    }
-    function addDays(d, n) { var r = new Date(d); r.setDate(r.getDate() + n); return r; }
     function md(d) { return (d.getMonth() + 1) + '/' + d.getDate(); }
     function build() {
       var slots = [];
@@ -1106,6 +1465,136 @@ body.dark .more-card { background: var(--panel-dark); }
     update();
   })();
 
+  // ===== 積み上げカレンダー(アプリと同じ作り。53週ぶんを日曜はじまりで並べる) =====
+  (function () {
+    var card = document.getElementById('hmCard'), grid = document.getElementById('hmGrid');
+    var scroller = document.getElementById('hmScroll'), info = document.getElementById('hmInfo');
+    var WEEKS = 53, HINT = 'マスを押すと、その日の時間';
+    var firstDay = addDays(addDays(today, -today.getDay()), -(WEEKS - 1) * 7);
+    var hours = [], values = [];
+    for (var d = new Date(firstDay), i = 0; i < WEEKS * 7; i++, d = addDays(d, 1)) {
+      var h = dayHours(d); hours.push(h); if (h > 0) values.push(h);
+    }
+    // 濃さの段階は、自分の記録の中での多さで決める
+    values.sort(function (a, b) { return a - b; });
+    function pick(q) { return values.length ? values[Math.min(values.length - 1, Math.floor(q * (values.length - 1)))] : 0; }
+    var t1 = pick(0.25), t2 = pick(0.5), t3 = pick(0.8);
+    function levelOf(h) { return h <= 0 ? 0 : h <= t1 ? 1 : h <= t2 ? 2 : h <= t3 ? 3 : 4; }
+    // この1年の合計・勉強した日・最長の連続
+    var total = 0, studyDays = 0, best = 0, run = 0;
+    for (var j = 0; j < hours.length; j++) {
+      var day = addDays(firstDay, j);
+      if (day > today) break;
+      if (hours[j] > 0) { total += hours[j]; studyDays++; run++; best = Math.max(best, run); }
+      else if (day.getTime() !== today.getTime()) run = 0;
+    }
+    document.getElementById('hmTotal').textContent = fmtHours(total);
+    document.getElementById('hmDays').textContent = studyDays + '日';
+    document.getElementById('hmBest').textContent = best + '日';
+    var selected = -1, html = '', lastMonth = -1;
+    for (var c = 0; c < WEEKS; c++) {
+      var ws = addDays(firstDay, c * 7), labelMonth = -1;
+      for (var k = 0; k < 7 && c > 0; k++) { var dd = addDays(ws, k); if (dd.getDate() === 1) { labelMonth = dd.getMonth(); break; } }
+      var show = labelMonth >= 0 && labelMonth !== lastMonth && c < WEEKS - 1;
+      html += '<span class="hm-month" style="grid-column:' + (c + 1) + '">' + (show ? (labelMonth + 1) + '月' : '') + '</span>';
+      if (labelMonth >= 0) lastMonth = labelMonth;
+      for (var r = 0; r < 7; r++) {
+        var idx = c * 7 + r, date = addDays(ws, r), future = date > today, lv = levelOf(hours[idx]);
+        var cls = 'hm-cell' + (lv ? ' lv' + lv : '') + (future ? ' is-future' : '') + (date.getTime() === today.getTime() ? ' is-today' : '');
+        html += '<button type="button" class="' + cls + '" style="grid-column:' + (c + 1) + ';grid-row:' + (r + 2) + '" data-i="' + idx + '"'
+          + (future ? ' tabindex="-1" aria-hidden="true"' : ' aria-label="' + label(idx) + '"') + '></button>';
+      }
+    }
+    grid.innerHTML = html;
+    function label(idx) {
+      var date = addDays(firstDay, idx);
+      return (date.getMonth() + 1) + '月' + date.getDate() + '日(' + DOW[date.getDay()] + ') ' + (hours[idx] > 0 ? fmtHours(hours[idx]) : '記録なし');
+    }
+    function renderInfo() { info.textContent = selected < 0 ? HINT : label(selected); }
+    grid.addEventListener('click', function (e) {
+      var b = e.target.closest('.hm-cell[data-i]'); if (!b) return;
+      var idx = Number(b.getAttribute('data-i'));
+      selected = selected === idx ? -1 : idx;
+      grid.querySelectorAll('.is-selected').forEach(function (x) { x.classList.remove('is-selected'); });
+      if (selected >= 0) b.classList.add('is-selected');
+      renderInfo();
+    });
+    // マスは 11〜18px。入りきらないときは横にずらして前の週を見る(はじめは右端の今週)
+    var lastW = 0;
+    function layout() {
+      var avail = scroller.clientWidth - 4;
+      if (avail <= 0 || avail === lastW) return;
+      lastW = avail;
+      card.style.setProperty('--hm-cell', Math.max(11, Math.min(18, Math.floor((avail + 3) / WEEKS - 3))) + 'px');
+      scroller.scrollLeft = scroller.scrollWidth;
+      // 左端で切れてしまう月の名前は出さない
+      var edge = scroller.getBoundingClientRect().left;
+      grid.querySelectorAll('.hm-month').forEach(function (m) {
+        m.style.visibility = '';
+        if (m.textContent && m.getBoundingClientRect().left < edge) m.style.visibility = 'hidden';
+      });
+    }
+    renderInfo(); layout();
+    window.addEventListener('resize', layout);
+  })();
+
+  // ===== 教材(アプリと同じ作り。ペースから終わる日の目安を出す) =====
+  (function () {
+    var list = document.getElementById('bkList');
+    // log: 最近14日に進んだ量(右端が今日)
+    var books = [
+      { name: '数学の問題集', unit: 'ページ', total: 120, done: 46, deadline: null, log: [3, 0, 4, 5, 0, 6, 4, 2, 5, 3, 4, 0, 6, 0] },
+      { name: '英単語ターゲット', unit: '語', total: 1900, done: 760, deadline: addDays(today, 45), log: [30, 25, 0, 40, 35, 20, 30, 25, 40, 0, 30, 35, 30, 0] }
+    ];
+    function pace(b) {
+      var remaining = b.total - b.done, perDay = b.log.slice(7).reduce(function (s, v) { return s + v; }, 0) / 7;
+      if (remaining <= 0) return '';
+      var finish = perDay > 0 ? addDays(today, Math.ceil(remaining / perDay)) : null;
+      if (b.deadline) {
+        var daysLeft = Math.round((b.deadline - today) / 86400000);
+        if (finish && finish <= b.deadline) return 'このペースなら ' + jpDate(finish) + ' ごろ。' + jpDate(b.deadline) + ' に間に合います';
+        return jpDate(b.deadline) + ' までに終えるには 1日 ' + Math.ceil(remaining / daysLeft) + b.unit;
+      }
+      return finish ? 'このペースなら ' + jpDate(finish) + ' ごろに終わります' : '';
+    }
+    function step(i, n) {
+      return '<button type="button" class="bk-step' + (n < 0 ? ' is-back' : '') + '" data-b="' + i + '" data-n="' + n + '"' + (n < 0 ? ' aria-label="1つ戻す"' : '') + '>' + (n < 0 ? '−' : '+') + Math.abs(n) + '</button>';
+    }
+    list.innerHTML = books.map(function (b, i) {
+      return '<article class="bk-card" data-b="' + i + '">'
+        + '<div class="bk-head"><span class="bk-name">' + b.name + '</span><span class="bk-pct"></span></div>'
+        + '<div class="bk-bar"><span></span></div>'
+        + '<div class="bk-meta"><span class="bk-count"><span class="bk-done"></span><span>/ ' + b.total + ' ' + b.unit + '</span></span>'
+        + '<span class="bk-today"></span><span class="bk-strip" aria-hidden="true">' + new Array(15).join('<span></span>') + '</span></div>'
+        + '<div class="bk-pace"></div>'
+        + '<div class="bk-steps">' + step(i, -1) + step(i, 1) + step(i, 5) + step(i, 10) + '</div></article>';
+    }).join('');
+    function render(i) {
+      var b = books[i], el = list.querySelector('.bk-card[data-b="' + i + '"]'), pct = b.done / b.total * 100, fin = b.done >= b.total;
+      el.classList.toggle('is-finished', fin);
+      el.querySelector('.bk-pct').textContent = fin ? '完了' : Math.floor(pct) + '%';
+      el.querySelector('.bk-bar span').style.width = pct.toFixed(2) + '%';
+      el.querySelector('.bk-done').textContent = b.done;
+      el.querySelector('.bk-today').textContent = b.log[13] ? '今日 +' + b.log[13] : '';
+      var max = Math.max.apply(null, b.log.concat([1]));
+      el.querySelectorAll('.bk-strip span').forEach(function (s, k) {
+        var v = b.log[k];
+        s.className = (v ? '' : 'is-zero') + (k === 13 ? ' is-today' : '');
+        s.style.height = (v ? Math.max(24, Math.round(v / max * 100)) : 14) + '%';
+      });
+      el.querySelector('.bk-pace').textContent = fin ? jpDate(today) + ' に完了' : pace(b);
+    }
+    list.addEventListener('click', function (e) {
+      var btn = e.target.closest('.bk-step'); if (!btn) return;
+      var i = Number(btn.getAttribute('data-b')), b = books[i];
+      var next = Math.min(b.total, Math.max(0, b.done + Number(btn.getAttribute('data-n'))));
+      b.log[13] = Math.max(0, b.log[13] + next - b.done);
+      b.done = next;
+      render(i);
+    });
+    books.forEach(function (b, i) { render(i); });
+  })();
+
   // ===== 5. 積み木(アプリと同じ描き方。1回押すと1個) =====
   (function () {
     var canvas = document.getElementById('kCanvas');
@@ -1206,23 +1695,35 @@ body.dark .more-card { background: var(--panel-dark); }
     render(false);
   })();
 
-  // ===== 6. 暗記カード =====
+  // ===== 6. 暗記カード(アプリと同じく、めくったあとに わかった / まだ) =====
   (function () {
     var stage = document.getElementById('fcStage'), scene = document.getElementById('fcScene'), inner = document.getElementById('fcInner');
     var front = document.getElementById('fcFront'), back = document.getElementById('fcBack');
     var counter = document.getElementById('fcCounter'), hint = document.getElementById('fcHint'), end = document.getElementById('fcEnd');
-    var queue = [], index = 0, flipped = false, swiping = false, ended = false, dx = 0, dy = 0;
+    var judgeRow = document.getElementById('fcJudge'), retryBtn = document.getElementById('fcRetry'), againBtn = document.getElementById('fcAgain');
+    var queue = [], results = [], index = 0, flipped = false, swiping = false, ended = false, axis = { ax: 0, ay: 1 };
     function makeQueue() {
       // 3枚目は「1〜9 × 1〜9」の式から作る計算カード(毎回ちがう問題)
       var a = 1 + Math.floor(Math.random() * 9), b = 1 + Math.floor(Math.random() * 9);
       return [['accomplish', '達成する'], ['persistence', '粘り強さ'], [a + ' × ' + b, String(a * b)]];
     }
+    function start(cards) { queue = cards; results = []; index = 0; flipped = false; ended = false; showCard(); }
+    function showEnd() {
+      var known = results.filter(function (r) { return r; }).length, unknown = results.length - known;
+      var pct = results.length ? Math.round(known / results.length * 100) : 0;
+      scene.style.display = 'none'; end.hidden = false; hint.textContent = '';
+      judgeRow.classList.remove('show');
+      counter.textContent = queue.length + ' / ' + queue.length;
+      document.getElementById('fcEndTitle').textContent = unknown ? 'おつかれさまでした' : 'ぜんぶわかった!';
+      document.getElementById('fcPct').textContent = pct;
+      document.getElementById('fcBar').style.width = pct + '%';
+      document.getElementById('fcCounts').innerHTML = '<span>わかった ' + known + '枚</span><span>まだ ' + unknown + '枚</span>';
+      retryBtn.hidden = !unknown;
+      retryBtn.textContent = 'まだの' + unknown + '枚をもう一度';
+      againBtn.classList.toggle('fc-sub', !!unknown);
+    }
     function showCard() {
-      if (ended) {
-        scene.style.display = 'none'; end.hidden = false; hint.textContent = '';
-        counter.textContent = queue.length + ' / ' + queue.length;
-        return;
-      }
+      if (ended) { showEnd(); return; }
       end.hidden = true; scene.style.display = '';
       counter.textContent = (index + 1) + ' / ' + queue.length;
       inner.style.transition = 'none';
@@ -1232,25 +1733,36 @@ body.dark .more-card { background: var(--panel-dark); }
       back.textContent = queue[index][1];
       void inner.offsetHeight;
       inner.style.transition = 'transform 0.18s ease';
-      hint.textContent = 'タップでめくる';
+      updateHint();
     }
-    // 1回目はスワイプした向きにめくり、めくったあとはその向きに飛ばして次へ
-    function handle() {
-      if (swiping || ended) return;
+    function updateHint() {
+      hint.textContent = flipped ? '「わかった」か「まだ」を選んで次へ' : 'タップでめくる';
+      judgeRow.classList.toggle('show', flipped);
+    }
+    // スワイプした向きにめくる。もう一度タップすると表に戻す
+    function flip(dx, dy) {
       if (!flipped) {
+        var dist = Math.sqrt(dx * dx + dy * dy) || 1;
+        axis = { ax: -dy / dist, ay: dx / dist };
         flipped = true;
-        var dist = Math.sqrt(dx * dx + dy * dy) || 1, ax = -dy / dist, ay = dx / dist;
-        inner.style.transform = 'rotate3d(' + ax + ',' + ay + ',0,180deg)';
-        back.style.transform = 'rotate3d(' + ax + ',' + ay + ',0,180deg)';
-        hint.textContent = 'スワイプ(タップ)で次へ';
-        return;
+        inner.style.transform = 'rotate3d(' + axis.ax + ',' + axis.ay + ',0,180deg)';
+        back.style.transform = 'rotate3d(' + axis.ax + ',' + axis.ay + ',0,180deg)';
+      } else {
+        flipped = false;
+        inner.style.transform = 'rotate3d(' + axis.ax + ',' + axis.ay + ',0,0deg)';
       }
+      updateHint();
+    }
+    // わかった / まだ を記録して、その向き(わかった=右、まだ=左)に投げる
+    function judge(known) {
+      if (swiping || ended || !flipped) return;
+      results[index] = known;
       swiping = true;
-      var d = Math.sqrt(dx * dx + dy * dy) || 1, fly = Math.max(stage.clientWidth, stage.clientHeight) * 1.2;
-      var rot = Math.atan2(dy, dx) * (180 / Math.PI) * 0.15;
+      judgeRow.classList.remove('show');
+      var fly = Math.max(stage.clientWidth, stage.clientHeight) * 1.2 * (known ? 1 : -1);
       scene.classList.add('swiping');
       void scene.offsetHeight;
-      scene.style.transform = 'translate(' + (dx / d * fly) + 'px, ' + (dy / d * fly) + 'px) rotate(' + rot + 'deg)';
+      scene.style.transform = 'translate(' + fly + 'px, 0) rotate(' + (known ? 4 : -4) + 'deg)';
       setTimeout(function () {
         scene.classList.remove('swiping'); scene.style.transform = '';
         swiping = false; flipped = false;
@@ -1261,17 +1773,20 @@ body.dark .more-card { background: var(--panel-dark); }
     var sx = 0, sy = 0, started = false;
     stage.addEventListener('pointerdown', function (e) { started = !e.target.closest('button'); sx = e.clientX; sy = e.clientY; });
     stage.addEventListener('pointerup', function (e) {
-      if (!started) return;
+      if (!started || swiping || ended) return;
       started = false;
-      var mx = e.clientX - sx, my = e.clientY - sy;
-      if (Math.sqrt(mx * mx + my * my) < 15) { dx = -100; dy = 0; } else { dx = mx; dy = my; }
-      handle();
+      var mx = e.clientX - sx, my = e.clientY - sy, moved = Math.sqrt(mx * mx + my * my) >= 15;
+      if (flipped && moved && Math.abs(mx) > Math.abs(my)) { judge(mx > 0); return; }
+      if (moved) flip(mx, my); else flip(-100, 0);
     });
-    document.getElementById('fcAgain').addEventListener('click', function () {
-      queue = makeQueue(); index = 0; flipped = false; ended = false; showCard();
+    judgeRow.addEventListener('click', function (e) {
+      var b = e.target.closest('.fc-jbtn'); if (b) judge(b.getAttribute('data-known') === '1');
     });
-    queue = makeQueue();
-    showCard();
+    retryBtn.addEventListener('click', function () {
+      start(queue.filter(function (c, i) { return !results[i]; }));
+    });
+    againBtn.addEventListener('click', function () { start(makeQueue()); });
+    start(makeQueue());
   })();
 
   // ===== 7. テーマカラー(ツミキappと同じ色) =====
