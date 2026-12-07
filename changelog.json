@@ -1,5 +1,12 @@
 [
   {
+    "version": "v1.27.0H", "date": "2026.12.08", "type": "minor", "open": true,
+    "summary": "概要: ライセンスに効果音(OtoLogic)を追加",
+    "items": [
+      { "tag": "add", "text": "設定 → ライセンスに「効果音」の欄を追加し、使わせていただいている効果音の配布元 OtoLogic(CC BY 4.0)を載せました" }
+    ]
+  },
+  {
     "version": "v1.27.0G", "date": "2026.12.07", "type": "minor", "open": true,
     "summary": "概要: カレンダーに一言メモ, 目標に届いたらピロン♪と知らせる",
     "items": [
