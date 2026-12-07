@@ -414,7 +414,7 @@ function changelogGroups() {
   return groups;
 }
 
-// 1項目: 端的な1行。説明(note)があるものだけ、押すと開く折りたたみにする
+// 1項目: 端的な1行。説明(note)があるものだけ、ドットのマーカーを引いて、押すと開く折りたたみにする
 function changelogItemHtml(item, noteOpen) {
   if (!item.tag) {
     // タグのない行: 「---」は区切り線、それ以外はメモ
@@ -434,7 +434,7 @@ function changelogItemHtml(item, noteOpen) {
         <div class="cl-item cl-item-${item.tag}">
           ${tag}
           <details class="cl-more"${noteOpen ? ' open' : ''}>
-            <summary><span class="cl-item-text">${item.text}</span><span class="cl-more-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></summary>
+            <summary><span class="cl-item-text">${item.text}</span></summary>
             <div class="cl-note"><div class="cl-note-body">${item.note}</div></div>
           </details>
         </div>`;

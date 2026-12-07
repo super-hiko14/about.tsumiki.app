@@ -1,9 +1,10 @@
 [
   {
     "version": "v1.27.0H", "date": "2026.12.08", "type": "minor", "open": true,
-    "summary": "概要: ライセンスに効果音(OtoLogic)を追加",
+    "summary": "概要: ライセンスに効果音(OtoLogic)を追加, 形「ドット」を削除",
     "items": [
-      { "tag": "add", "text": "ライセンスに OtoLogic の効果音", "note": "「設定 → ライセンス」に「効果音」の欄を足しました。<a href=\"https://otologic.jp/\" class=\"text-link\" target=\"_blank\" rel=\"noopener\">OtoLogic</a> さんの効果音を CC BY 4.0 で使わせていただいています。" }
+      { "tag": "add", "text": "ライセンスに OtoLogic の効果音", "note": "「設定 → ライセンス」に「効果音」の欄を足しました。<a href=\"https://otologic.jp/\" class=\"text-link\" target=\"_blank\" rel=\"noopener\">OtoLogic</a> さんの効果音を CC BY 4.0 で使わせていただいています。" },
+      { "tag": "remove", "text": "見た目の「形」の「ドット」", "note": "動きが重くなり、思ったような見た目にもならなかったため、なくしました。「ドット」にしていた場合は「まるい」にもどります。ドット絵のアイコンやドットフォントはこれまでどおり使えます。" }
     ]
   },
   {
