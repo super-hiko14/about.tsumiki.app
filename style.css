@@ -369,6 +369,46 @@ body.dark .cl-body { border-color:var(--panel-dark-2); }
 .tag-remove { background:var(--tag-remove-bg); color:var(--tag-remove); }
 
 .cl-item-text { opacity:.8; }
+/* 行頭の「 の空きを詰めて、ほかの行と頭をそろえる(対応ブラウザのみ) */
+.cl-item-text, .cl-note-body { text-spacing-trim:trim-start; }
+
+/* 説明のある項目: 1行を押すと、下に説明が開く */
+.cl-more { flex:1; min-width:0; }
+.cl-more > summary {
+  display:block; list-style:none; cursor:pointer;
+  border-radius:8px; -webkit-tap-highlight-color:transparent;
+}
+.cl-more > summary::-webkit-details-marker { display:none; }
+.cl-more > summary:focus-visible { outline:2px solid var(--primary-color); outline-offset:2px; }
+.cl-more-icon {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:18px; height:18px; margin-left:6px; border-radius:50%;
+  vertical-align:-3px; background:var(--panel-light-hover);
+  opacity:.75; transition:opacity .2s, background .2s;
+}
+body.dark .cl-more-icon { background:var(--panel-dark-2); }
+.cl-more-icon svg {
+  width:12px; height:12px; stroke:currentColor; fill:none;
+  stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round;
+  transition:transform .22s;
+}
+.cl-more > summary:hover .cl-item-text { opacity:1; }
+.cl-more > summary:hover .cl-more-icon { opacity:1; }
+.cl-more[open]:not(.closing) .cl-more-icon svg { transform:rotate(180deg); }
+.cl-note-body {
+  margin:6px 0 4px; padding:2px 0 2px 12px;
+  border-left:2px solid var(--panel-light-border);
+  font-size:.82rem; line-height:1.8; opacity:.68;
+}
+.cl-item-add .cl-note-body { border-color:var(--tag-add); }
+.cl-item-change .cl-note-body { border-color:var(--tag-change); }
+.cl-item-fix .cl-note-body { border-color:var(--tag-fix); }
+.cl-item-remove .cl-note-body { border-color:var(--tag-remove); }
+
+/* まとめた昔の版: 区切り線とメモ */
+.cl-divider { height:1px; margin:6px 0; background:var(--panel-light-border); }
+body.dark .cl-divider { background:var(--panel-dark-2); }
+.cl-memo { font-size:.8rem; line-height:1.75; opacity:.55; margin-top:6px; }
 
 /* 同じ版をまとめたカード: 中の版を小さなタブで切り替える */
 .cl-version-sub { font-size:.8rem; opacity:.5; margin-left:4px; }
