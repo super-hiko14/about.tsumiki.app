@@ -414,16 +414,37 @@ function changelogGroups() {
   return groups;
 }
 
+// 1項目: 端的な1行。説明(note)があるものだけ、押すと開く折りたたみにする
+function changelogItemHtml(item, noteOpen) {
+  if (!item.tag) {
+    // タグのない行: 「---」は区切り線、それ以外はメモ
+    return item.text === '---'
+      ? '<div class="cl-divider" role="separator"></div>'
+      : `<p class="cl-memo">${item.text}</p>`;
+  }
+  const tag = `<span class="cl-tag ${changelogTagClass(item.tag)}">${changelogTagLabel(item.tag)}</span>`;
+  if (!item.note) {
+    return `
+        <div class="cl-item">
+          ${tag}
+          <span class="cl-item-text">${item.text}</span>
+        </div>`;
+  }
+  return `
+        <div class="cl-item cl-item-${item.tag}">
+          ${tag}
+          <details class="cl-more"${noteOpen ? ' open' : ''}>
+            <summary><span class="cl-item-text">${item.text}</span><span class="cl-more-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></summary>
+            <div class="cl-note"><div class="cl-note-body">${item.note}</div></div>
+          </details>
+        </div>`;
+}
+
 function changelogItemsHtml(v) {
   return `
     <p class="cl-summary">${v.summary}</p>
     <div class="cl-items">
-      ${v.items.map(item => `
-        <div class="cl-item">
-          <span class="cl-tag ${changelogTagClass(item.tag)}">${changelogTagLabel(item.tag)}</span>
-          <span class="cl-item-text">${item.text}</span>
-        </div>
-      `).join('')}
+      ${v.items.map(item => changelogItemHtml(item)).join('')}
     </div>`;
 }
 
@@ -445,10 +466,16 @@ function clMatches(text, words) {
   return words.every(w => text.includes(w));
 }
 
+// 説明(note)の中の言葉でも見つかるように
 function clItemMatches(item, words, tag) {
   if (tag && item.tag !== tag) return false;
   if (!item.tag && (tag || words.length)) return false;
-  return !words.length || clMatches(clPlain(item.text), words);
+  return !words.length || clMatches(clPlain(item.text) + ' ' + clPlain(item.note), words);
+}
+
+// 1行には無く、説明にだけある言葉で見つかったときは、説明を開いて見せる
+function clNoteHit(item, words) {
+  return !!(words.length && item.note && !clMatches(clPlain(item.text), words));
 }
 
 // 見つかった言葉に印を付ける(リンクなどの HTML は壊さないよう、文字の部分だけを見る)
@@ -508,18 +535,14 @@ function renderChangelogFiltered(tl) {
           ${g.versions.length > 1 ? `<div class="cl-subhead"><span>${h.v.version}</span><span class="cl-subhead-date">${h.v.date}</span></div>` : ''}
           ${h.summaryHit ? `<p class="cl-summary">${h.v.summary}</p>` : '<div style="height:16px"></div>'}
           <div class="cl-items">
-            ${h.items.map(item => `
-            <div class="cl-item">
-              <span class="cl-tag ${changelogTagClass(item.tag)}">${changelogTagLabel(item.tag)}</span>
-              <span class="cl-item-text">${item.text}</span>
-            </div>`).join('')}
+            ${h.items.map(item => changelogItemHtml(item, clNoteHit(item, words))).join('')}
           </div>
         </div>`).join('')}
       </div>
     </div>`;
   }).join('');
   tl.innerHTML = html || `<div class="cl-empty">見つかりませんでした。<br>ほかの言葉や、「すべて」で探してみてください。</div>`;
-  tl.querySelectorAll('.cl-item-text, .cl-summary').forEach(el => clHighlight(el, words));
+  tl.querySelectorAll('.cl-item-text, .cl-note, .cl-summary').forEach(el => clHighlight(el, words));
   const result = document.getElementById('clResult');
   if (result) result.textContent = html ? `${versionCount}つの版で ${hitCount}件 見つかりました` : '';
 }
@@ -641,6 +664,13 @@ function bindChangelogEvents() {
   const timeline = document.getElementById('timeline');
   if (!timeline) return;
   timeline.addEventListener('click', (e) => {
+    const more = e.target.closest('.cl-more > summary');
+    if (more) {
+      // 説明の中のリンクなどはそのまま。1行を押したら説明を開け閉めする
+      e.preventDefault();
+      toggleChangelogNote(more.parentElement);
+      return;
+    }
     const tab = e.target.closest('.cl-subtab');
     if (tab) {
       const entry = document.getElementById(`entry-${tab.getAttribute('data-index')}`);
@@ -660,6 +690,34 @@ function bindChangelogEvents() {
     const entry = document.getElementById(`entry-${index}`);
     if (entry) toggleChangelogEntry(entry);
   });
+}
+
+// 項目の説明を、高さを伸び縮みさせて開け閉めする
+function toggleChangelogNote(details) {
+  const note = details.querySelector('.cl-note');
+  const opening = !details.open;
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (note && note._anim) { note._anim.cancel(); note._anim = null; }
+  if (!note || typeof note.animate !== 'function' || reduce) {
+    details.open = opening;
+    return;
+  }
+  if (opening) details.open = true;
+  const h = note.getBoundingClientRect().height + 'px';
+  details.classList.toggle('closing', !opening);
+  note.style.overflow = 'hidden';
+  const frames = opening
+    ? [{ height: '0px', opacity: 0 }, { height: h, opacity: 1 }]
+    : [{ height: h, opacity: 1 }, { height: '0px', opacity: 0 }];
+  const anim = note.animate(frames, { duration: 220, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' });
+  note._anim = anim;
+  anim.onfinish = () => {
+    if (note._anim !== anim) return;
+    note._anim = null;
+    note.style.overflow = '';
+    details.classList.remove('closing');
+    if (!opening) details.open = false;
+  };
 }
 
 // カードの中身を、高さを伸び縮みさせて開け閉めする
