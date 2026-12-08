@@ -76,6 +76,28 @@ body.dark .scroll-cue:hover, body.dark .scroll-cue:focus-visible { background:va
 .hero-btn:hover { background:var(--primary-hover); transform:scale(1.02); }
 body.dark .hero-btn { background:var(--primary-color-dark); }
 
+/* 1周年のお知らせ(トップの最初の画面) */
+.anniv-pill {
+  display:inline-flex; align-items:center; gap:10px; max-width:100%;
+  margin-bottom:30px; padding:6px 14px 6px 6px; border-radius:999px;
+  font-size:.84rem; background:var(--panel-light); color:inherit;
+  transition:background .2s cubic-bezier(.2,.8,.2,1);
+}
+body.dark .anniv-pill { background:var(--panel-dark); }
+.anniv-pill:hover { background:var(--panel-light-hover); }
+body.dark .anniv-pill:hover { background:var(--panel-dark-2); }
+.anniv-pill-tag {
+  font-family:'Jost',sans-serif; font-size:.72rem; letter-spacing:.12em;
+  padding:3px 11px; border-radius:999px; color:#fff; background:var(--primary-color);
+}
+body.dark .anniv-pill-tag { background:var(--primary-color-dark); }
+.anniv-pill svg {
+  width:14px; height:14px; flex-shrink:0; opacity:.5; stroke:currentColor; fill:none;
+  stroke-width:2; stroke-linecap:round; stroke-linejoin:round;
+  transition:transform .2s cubic-bezier(.2,.8,.2,1);
+}
+.anniv-pill:hover svg { transform:translateX(2px); }
+
 /* NAV PILLS */
 .nav-pill {
   padding:9px 22px; border-radius:24px; font-size:.88rem; border:none;

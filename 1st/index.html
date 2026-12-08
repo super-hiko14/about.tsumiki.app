@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ツミキappは1周年をむかえました。記録するためだけの小さなページが、1年かけて勉強の秘書になるまでのあゆみ。">
+<title>1周年 — ツミキapp</title>
+<link rel="canonical" href="https://about.tsumiki.app/1st/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ツミキapp">
+<meta property="og:title" content="ツミキappは1周年をむかえました">
+<meta property="og:description" content="記録するためだけの小さなページが、1年かけて勉強の秘書になるまでのあゆみ。">
+<meta property="og:url" content="https://about.tsumiki.app/1st/">
+<meta property="og:image" content="https://tsumiki.app/app-icon-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="https://tsumiki.app/favicon-v2.ico?v=2" type="image/x-icon">
+<link rel="icon" href="https://tsumiki.app/favicon-v2.png" type="image/png">
+<link rel="shortcut icon" href="https://tsumiki.app/favicon-v2.ico?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="https://tsumiki.app/favicon-v2-32x.png?v=2">
+<link rel="icon" type="image/png" sizes="48x48" href="https://tsumiki.app/favicon-v2-48x.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="https://tsumiki.app/apple-touch-icon-v2.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@14,100;14,200;14,400&family=Jost:wght@300;400;500&family=Zen+Kaku+Gothic+Antique:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="./anniversary.css">
+</head>
+<body class="light">
+<script>try{if(localStorage.getItem('tsumiki_theme')==='dark')document.body.className='dark';}catch(e){}document.documentElement.classList.add('js');</script>
+
+<div class="top-buttons">
+  <button class="icon-btn" id="themeToggle" aria-label="テーマ切り替え">
+    <svg id="moonIcon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    <svg id="sunIcon" viewBox="0 0 24 24" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+  </button>
+</div>
+
+<!-- 最初の画面: 積み木が落ちてきて「1」になる -->
+<div class="an-first">
+  <nav class="top-nav" style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; padding:28px 20px 0;">
+    <a href="https://about.tsumiki.app/" class="nav-pill">HOME</a>
+    <a href="https://about.tsumiki.app/blog/" class="nav-pill">BLOG</a>
+    <a href="https://about.tsumiki.app/changelog/" class="nav-pill">CHANGELOG</a>
+    <a href="https://about.tsumiki.app/help/" class="nav-pill">HELP</a>
+    <a href="https://about.tsumiki.app/contact/" class="nav-pill">CONTACT</a>
+    <a href="https://tsumiki.app/" class="nav-pill">TSUMIKI.APP</a>
+  </nav>
+
+  <header class="an-hero">
+    <p class="an-eyebrow an-en">1st Anniversary</p>
+    <div class="an-stage">
+      <canvas id="anHeroCanvas" role="img" aria-label="積み木を積んでできた「1」の字" title="押すと、もう一度積みます"></canvas>
+    </div>
+    <h1 class="an-title">ツミキappは、<br>1周年をむかえました</h1>
+    <p class="an-dates an-en">2025.11.30 — 2026.11.30</p>
+    <p class="an-lead">記録するためだけの小さなページが、<br>1年かけて、勉強の秘書になるまで。</p>
+    <div class="an-tools">
+      <div class="an-swatches" role="group" aria-label="テーマの色">
+        <button type="button" class="an-swatch" data-theme-pick="blue"   style="--sw:#9db4c8" aria-label="ブルー" aria-pressed="true"></button>
+        <button type="button" class="an-swatch" data-theme-pick="green"  style="--sw:#a8c9a8" aria-label="グリーン" aria-pressed="false"></button>
+        <button type="button" class="an-swatch" data-theme-pick="purple" style="--sw:#b8a8c9" aria-label="パープル" aria-pressed="false"></button>
+        <button type="button" class="an-swatch" data-theme-pick="orange" style="--sw:#d9b4a0" aria-label="オレンジ" aria-pressed="false"></button>
+        <button type="button" class="an-swatch" data-theme-pick="pink"   style="--sw:#d9a8b4" aria-label="ピンク" aria-pressed="false"></button>
+        <button type="button" class="an-swatch" data-theme-pick="teal"   style="--sw:#a0c9c9" aria-label="ティール" aria-pressed="false"></button>
+        <button type="button" class="an-swatch" data-theme-pick="white"  style="--sw:#b2b2b2" aria-label="ホワイト" aria-pressed="false"></button>
+      </div>
+      <button type="button" class="pill-link an-replay" id="anReplay">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+        もう一度積む
+      </button>
+    </div>
+  </header>
+  <a href="#numbers" class="scroll-cue" aria-label="下へスクロール"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></a>
+</div>
+
+<hr class="divider">
+
+<!-- 数字で見る1年 -->
+<section class="an-section" id="numbers">
+  <div class="an-section-head">
+    <span class="an-kicker an-en">Numbers</span>
+    <h2 class="an-h2">数字で見る、この1年</h2>
+  </div>
+  <div class="an-stats">
+    <div class="an-stat"><div class="an-stat-val"><span data-count="365">365</span><span class="an-stat-unit">日</span></div><div class="an-stat-lbl">はじめて公開してから</div></div>
+    <div class="an-stat"><div class="an-stat-val"><span data-count="69">69</span><span class="an-stat-unit">回</span></div><div class="an-stat-lbl">アップデート</div></div>
+    <div class="an-stat"><div class="an-stat-val"><span data-count="137">137</span></div><div class="an-stat-lbl">追加した機能</div></div>
+    <div class="an-stat"><div class="an-stat-val"><span data-count="349">349</span></div><div class="an-stat-lbl">追加・変更・修正・削除の合計</div></div>
+  </div>
+  <p class="an-note">2026年11月30日までの<a href="https://about.tsumiki.app/changelog/" class="text-link">更新履歴</a>から数えています。<br>はじめの数か月ぶんは、更新履歴で1つにまとめて載せているので、本当はもう少し多めです。</p>
+</section>
+
+<hr class="divider">
+
+<!-- あゆみ -->
+<section class="an-section" id="story">
+  <div class="an-section-head">
+    <span class="an-kicker an-en">Story</span>
+    <h2 class="an-h2">この1年のあゆみ</h2>
+    <p class="an-section-lead">積み木をひとつずつ積むように、少しずつ。</p>
+  </div>
+
+  <!-- 1章 -->
+  <div class="an-chapter">
+    <div class="an-chapter-head">
+      <span class="an-chapter-no an-en">CHAPTER 1</span>
+      <span class="an-chapter-title">記録するだけのページ</span>
+      <span class="an-chapter-span an-en">2025.11 – 2026.03</span>
+    </div>
+    <ol class="an-timeline">
+      <li class="an-item">
+        <canvas class="an-cube" aria-hidden="true"></canvas>
+        <div class="an-card">
+          <div class="an-meta"><span class="an-date">2025.11.30</span><span class="an-ver">v1.0.0</span></div>
+          <h3>「勉強時間管理」として誕生</h3>
+          <p>kokyujene.github.io/tool/study で公開。ストップウォッチ形式のタイマーと一時停止、履歴のリスト、ダークモード。見た目もまだ素朴で、名前のとおり、勉強時間を記録するためだけのページでした。</p>
+          <div class="an-actions">
+            <a href="../old/1.0.0/" class="pill-link" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              当時のページをさわってみる
+            </a>
+          </div>
+        </div>
+      </li>
+      <li class="an-item">
+        <canvas class="an-cube" aria-hidden="true"></canvas>
+        <div class="an-card">
+          <div class="an-meta"><span class="an-date">2025.12</span><span class="an-ver">v1.00 – v1.05</span></div>
+          <h3>記録のとなりに、少しずつ</h3>
+          <p>2週間ほどのあいだに、統計、設定画面、テーマ6色、音楽、ToDo が加わりました。このころのToDoは、まだ「完了」と「削除」だけ。</p>
+        </div>
+      </li>
+      <li class="an-item">
+        <canvas class="an-cube" aria-hidden="true"></canvas>
+        <div class="an-card">
+          <div class="an-meta"><span class="an-date">2025.12 – 2026.03</span><span class="an-ver">v1.05 – v1.10</span></div>
+          <h3>毎日ひらく道具へ</h3>
+          <p>グラフ、英語対応、フォント17種類、25分/5分のフォーカスモード、プレイリスト、データの書き出しと読み込み。毎日ひらく理由が、少しずつ増えていきます。</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+
+  <!-- 2章 -->
+  <div class="an-chapter">
+    <div class="an-chapter-head">
+      <span class="an-chapter-no an-en">CHAPTER 2</span>
+      <span class="an-chapter-title">ツミキになる</span>
+      <span class="an-chapter-span an-en">2026.04 – 2026.05</span>
+    </div>
+    <ol class="an-timeline">
+      <li class="an-item">
+        <canvas class="an-cube" aria-hidden="true"></canvas>
+        <div class="an-card">
+          <div class="an-meta"><span class="an-date">2026.04.07</span><span class="an-ver">v1.11.0</span></div>
+          <h3>tsumiki.app へ。名前は「ツミキ」に</h3>
+          <p>自分のドメイン tsumiki.app に引っ越して、名前を「ツミキ」に改めました。記録のほかに、ちょっとしたお供やカスタマイズまで。公開したころとくらべると、もうずいぶん進化していました。</p>
+        </div>
+      </li>
+      <li class="an-item">
+        <canvas class="an-cube" aria-hidden="true"></canvas>
+        <div class="an-card">
+          <div class="an-meta"><span class="an-date">2026.04.25</span><span class="an-ver">v1.12.0</span></div>
+          <h3>アイコンを一新して「ツミキapp」に</h3>
+          <p>アイコンをすべて描きなおし、名前も「ツミキapp」に。音楽の自動再生、一時停止した時間の記録、時刻で色が変わるタイムラインのバーも加わって、大きく生まれ変わりました。</p>
+          <figure class="an-figure">
+            <img class="an-pixel" src="https://tsumiki.app/favicon-v2-17x.png?v=2" alt="ツミキappのアイコン(ドット絵の開いた本)" width="17" height="17">
+            <figcaption>このとき生まれた、ドット絵の本のアイコン。今もアプリのアイコンです。</figcaption>
+          </figure>
+        </div>
+      </li>
+      <li class="an-item">
+        <canvas class="an-cube" aria-hidden="true"></canvas>
+        <div class="an-card">
+          <div class="an-meta"><span class="an-date">2026.05.08</span><span class="an-ver">v1.14.0</span></div>
+          <h3>ロゴができる</h3>
+          <p>いまのロゴが生まれて、アプリのいちばん上に置かれるようになりました。</p>
+          <figure class="an-figure">
+            <img class="an-logo" id="anLogo" src="https://tsumiki.app/tsumiki_logo.svg" alt="ツミキappのロゴ">
+          </figure>
+        </div>
+      </li>
+    </ol>
+  </div>
+
+  <!-- 3章 -->
+  <div class="an-chapter">
+    <div class="an-chapter-head">
+      <span class="an-chapter-no an-en">CHAPTER 3</span>
+      <span class="an-chapter-title">積み上がる</span>
+      <span class="an-chapter-span an-en">2026.06 – 2026.08</span>
+    </div>
+    <ol class="an-timeline">
+      <li class="an-item">
+        <canvas class="an-cube" aria-hidden="true"></canvas>
+        <div class="an-card">
+          <div class="an-meta"><span class="an-date">2026.06.21</span><span class="an-ver">v1.16.0A</span></div>
+          <h3>エディターモードと暗記カード</h3>
+          <p>画面を押して、その場で表示を切りかえられるエディターモードと、めくって覚える暗記カード。記録するだけでなく、覚えることもツミキappの中で。</p>
+        </div>
+      </li>
+      <li class="an-item">
+        <canvas class="an-cube" aria-hidden="true"></canvas>
+        <div class="an-card">
+          <div class="an-meta"><span class="an-date">2026.07.08</span><span class="an-ver">v1.17.0 – v1.18.0</span></div>
+          <h3>積み木が積み上がる</h3>
+          <p>中身をほぼすべて作りなおしたすぐあとに、勉強した時間の分だけ積み木が積み上がる「積み木」が登場。名前と中身が、ここでぴったりそろいました。</p>
+        </div>
+      </li>
+      <li class="an-item">
+        <canvas class="an-cube" aria-hidden="true"></canvas>
+        <div class="an-card">
+          <div class="an-meta"><span class="an-date">2026.07.18</span><span class="an-ver">v1.19.0</span></div>
+          <h3>ちょうおおがたアップデート</h3>
+          <p>設定の検索、タイマーと音楽の自動停止、集中と休憩の切り替えの通知、新しいグラフ、読み込みのアニメーション。一度にたくさん変わりました。</p>
+          <span class="an-quote">更新履歴の見出しは「ちょうおおがたあっぷでーと!」</span>
+        </div>
+      </li>
+    </ol>
+  </div>
+
+  <!-- 4章 -->
+  <div class="an-chapter">
+    <div class="an-chapter-head">
+      <span class="an-chapter-no an-en">CHAPTER 4</span>
+      <span class="an-chapter-title">勉強の秘書へ</span>
+      <span class="an-chapter-span an-en">2026.10 – 2026.11</span>
+    </div>
+    <ol class="an-timeline">
+      <li class="an-item">
+        <canvas class="an-cube" aria-hidden="true"></canvas>
+        <div class="an-card">
+          <div class="an-meta"><span class="an-date">2026.10.24</span><span class="an-ver">v1.21.0</span></div>
+          <h3>ToDoが予定帳に</h3>
+          <p>ToDoに繰り返しと時刻の通知、優先度。カレンダーには「ToDoあり」「すべて完了」「期限切れ」の印。設定画面も新しくなりました。</p>
+        </div>
+      </li>
+      <li class="an-item">
+        <canvas class="an-cube" aria-hidden="true"></canvas>
+        <div class="an-card">
+          <div class="an-meta"><span class="an-date">2026.11.10</span><span class="an-ver">v1.22.0</span></div>
+          <h3>自分だけの見た目に</h3>
+          <p>好きな画像を背景に、テーマの色も自由に。タイマーの画面とグラフを作りなおし、PCの記録はQRコードでスマホへ移せるようになりました。</p>
+        </div>
+      </li>
+      <li class="an-item">
+        <canvas class="an-cube" aria-hidden="true"></canvas>
+        <div class="an-card">
+          <div class="an-meta"><span class="an-date">2026.11.14</span><span class="an-ver">v1.23.0</span></div>
+          <h3>教材と Spotify</h3>
+          <p>参考書がどこまで進んだかを見る「教材」と、プレイリストの Spotify。ToDo、記録のリスト、時間を選ぶ画面もまとめて新しくなりました。</p>
+        </div>
+      </li>
+      <li class="an-item">
+        <canvas class="an-cube" aria-hidden="true"></canvas>
+        <div class="an-card">
+          <div class="an-meta"><span class="an-date">2026.11.23</span><span class="an-ver">v1.24.0 – v1.25.0</span></div>
+          <h3>積み木が落ちてくる</h3>
+          <p>勉強を終えると、積み木が山に落ちてくるように。ドットの見た目とドットのフォント、閉じていても届くToDoの通知、カレンダーの祝日も加わりました。</p>
+        </div>
+      </li>
+      <li class="an-item is-goal">
+        <canvas class="an-cube" aria-hidden="true"></canvas>
+        <div class="an-card">
+          <div class="an-meta"><span class="an-date">2026.11.30</span><span class="an-ver an-en">1st Anniversary</span></div>
+          <h3>そして、1周年</h3>
+          <p>はじめは記録するためだけだったアプリが、いつのまにか、勉強の秘書のような存在に。</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- 1.0.0 と、いま -->
+<section class="an-section" id="then-now">
+  <div class="an-section-head">
+    <span class="an-kicker an-en">Then &amp; Now</span>
+    <h2 class="an-h2">1.0.0 と、いま</h2>
+    <p class="an-section-lead">できることの数だけ、積み木を積みました。</p>
+  </div>
+  <div class="an-compare">
+    <div class="an-side">
+      <div class="an-side-head"><span class="an-side-name">勉強時間管理 1.0.0</span><span class="an-side-date an-en">2025.11.30</span></div>
+      <div class="an-pile"><canvas id="anPileThen" role="img" aria-label="4個の積み木"></canvas></div>
+      <p class="an-count"><b data-chip-count="then">4</b>こ</p>
+      <div class="an-chips" data-chips="then">
+        <span class="an-chip">タイマー</span><span class="an-chip">一時停止</span><span class="an-chip">履歴</span><span class="an-chip">ダークモード</span>
+      </div>
+    </div>
+    <div class="an-side">
+      <div class="an-side-head"><span class="an-side-name">ツミキapp</span><span class="an-side-date an-en">NOW</span></div>
+      <div class="an-pile"><canvas id="anPileNow" role="img" aria-label="たくさんの積み木の山"></canvas></div>
+      <p class="an-count"><b data-chip-count="now">0</b>こ</p>
+      <div class="an-chips" data-chips="now">
+        <span class="an-chip">タイマー</span><span class="an-chip">一時停止の記録</span><span class="an-chip">フォーカスモード</span><span class="an-chip">自動停止</span><span class="an-chip">グループ</span><span class="an-chip">1日の目標</span>
+        <span class="an-chip">統計</span><span class="an-chip">グラフ</span><span class="an-chip">積み木</span><span class="an-chip">積み上げカレンダー</span><span class="an-chip">タイムライン</span><span class="an-chip">記録のリスト</span>
+        <span class="an-chip">音楽</span><span class="an-chip">プレイリスト</span><span class="an-chip">YouTube</span><span class="an-chip">Spotify</span><span class="an-chip">環境音</span><span class="an-chip">ミニプレイヤー</span>
+        <span class="an-chip">ToDo</span><span class="an-chip">繰り返し</span><span class="an-chip">通知</span><span class="an-chip">カレンダー</span><span class="an-chip">祝日</span><span class="an-chip">カレンダーのメモ</span>
+        <span class="an-chip">暗記カード</span><span class="an-chip">教材</span><span class="an-chip">テーマ7色+カスタム</span><span class="an-chip">背景</span><span class="an-chip">フォント</span><span class="an-chip">ドット絵のアイコン</span>
+        <span class="an-chip">ダークモード</span><span class="an-chip">英語</span><span class="an-chip">エディターモード</span><span class="an-chip">設定の検索</span><span class="an-chip">バックアップ</span><span class="an-chip">QRコードで引っ越し</span>
+      </div>
+    </div>
+  </div>
+  <p class="an-compare-note">記録するだけだったページは、勉強のそばにずっといる道具になりました。</p>
+</section>
+
+<hr class="divider">
+
+<!-- 開発者より -->
+<section class="an-section" id="letter">
+  <div class="an-section-head">
+    <span class="an-kicker an-en">Letter</span>
+    <h2 class="an-h2">つくっている人から</h2>
+  </div>
+  <div class="an-letter">
+    <p>2025年11月30日、ツミキappは「勉強時間管理」という名前で生まれました。見た目もあまりいいものとは言えなくて、できることは、その名のとおり勉強時間の記録だけ。</p>
+    <p>2026年4月に tsumiki.app へ引っ越して「ツミキ」に。4月25日にはアイコンを全部描きなおして、名前も「ツミキapp」になりました。それからも、どんどん、どんどん改良を重ねてきました。</p>
+    <p>気づけば、最初はちっぽけな記録専用だったアプリは、勉強の秘書のような存在になっていました。</p>
+    <p>使ってくれている人、感想や要望を送ってくれた人、本当にありがとうございます。2年目のツミキappも、よろしくお願いします。</p>
+    <div class="an-sign">
+      <span class="an-sign-label">Created by</span>
+      <span class="an-sign-name">Super Hiko14<span class="footer-credit-dot">.</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- おわりに -->
+<section class="an-section an-outro">
+  <h2 class="an-outro-title">2年目も、ひとつずつ。</h2>
+  <p class="an-outro-lead">これからも、勉強した分だけ積み上がるように。</p>
+  <div class="an-outro-actions">
+    <a href="https://tsumiki.app/" class="hero-btn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      アプリを使う
+    </a>
+    <a href="https://about.tsumiki.app/contact/" class="pill-link">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      感想を送る
+    </a>
+    <a href="https://about.tsumiki.app/changelog/" class="pill-link">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      更新履歴を見る
+    </a>
+  </div>
+  <p class="an-thanks an-en">Thank you.</p>
+</section>
+
+<hr class="divider">
+
+<footer>
+  © 2025-2026 ツミキapp / Super Hiko14 / 高級ジェネ™ All Rights Reserved.
+  <div class="footer-credit" aria-label="Created by Super Hiko14">
+    <div class="footer-credit-label">Created by</div>
+    <div class="footer-credit-main">Super Hiko14<span class="footer-credit-dot">.</span></div>
+  </div>
+</footer>
+
+<script src="../script.js"></script>
+<script src="./anniversary.js"></script>
+</body>
+</html>
