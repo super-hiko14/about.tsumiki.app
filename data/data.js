@@ -335,7 +335,7 @@
   const undoBtns = () => iconBtn('undo', ICON.undo, t('undo'), at > 0 ? '' : 'disabled') + iconBtn('redo', ICON.redo, t('redo'), at < steps.length - 1 ? '' : 'disabled');
   const fileHead = (s) => `<button type="button" class="d-file" data-act="fileMenu" data-side="${s}" data-f="file-${s}" aria-haspopup="true" aria-expanded="false" aria-label="${esc(`${files[s].name} ${t('fileMenu')}`)}"><span>${esc(files[s].name)}</span><small>${esc(state(s))}</small></button>`;
   const saveBtn = (s) => `<button type="button" class="d-btn${dirty(s) ? ' main' : ''}" data-act="save" data-side="${s}" data-f="save-${s}">${esc(t('save'))}</button>`;
-  const modeSeg = () => P.seg('mode', t('all'), ui.mode, [['manual', t('manual')], ['all', t('all')]]);
+  const modeSeg = () => P.seg('mode', t('howAdd'), ui.mode, [['manual', t('manual')], ['all', t('all')]]);
   const diffBtn = () => `<button type="button" class="d-chip" data-act="diff" data-f="diff" aria-pressed="${ui.diff}">${esc(t('onlyDiff'))}</button>`;
 
   function barHtml(w) {
@@ -1186,7 +1186,7 @@
   // マウスは動かし始めたらすぐ。指は長押し(つまみ ⠿ ならすぐ)。長押しの前に動いたら、ふつうのスクロール
   let drag = null, eatClick = false;
   const dock = document.createElement('div');
-  dock.className = 'd-dock';
+  dock.className = 'd-dock'; dock.setAttribute('aria-hidden', 'true'); // ドラッグ専用
   document.body.appendChild(dock);
 
   document.addEventListener('pointerdown', (e) => {
