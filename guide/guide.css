@@ -1,0 +1,93 @@
+/* 使い方ガイドのページ(guide/)だけの見た目。色や角の丸みは ../style.css のものを使う */
+:root { --go:cubic-bezier(.2,.8,.2,1); }
+.guide-card[hidden], .guide-fold[hidden] { display:none; }
+.guide-list { display:flex; flex-direction:column; gap:10px; }
+.guide-card { border-radius:24px; background:var(--panel-light); scroll-margin-top:16px; }
+.guide-card.moving .guide-fold { overflow:hidden; }
+body.dark .guide-card { background:var(--panel-dark); }
+.guide-head button {
+  width:100%; min-height:56px; display:flex; align-items:center; gap:12px; padding:14px 20px 14px 24px;
+  border:none; border-radius:24px; background:none; color:inherit; font:inherit; font-size:1rem; line-height:1.55; text-align:left; cursor:pointer; transition:background .2s;
+}
+.guide-head { font-size:1rem; font-weight:400; }
+@media (hover:hover) { .guide-head button:hover { background:var(--panel-light-hover); } body.dark .guide-head button:hover { background:rgba(255,255,255,.05); } }
+.guide-head .qa-cat { flex-shrink:0; }
+.guide-title { flex:1; min-width:0; }
+.guide-title mark { background:transparent; color:var(--primary-color-dark); font-weight:500; }
+.guide-chevron { width:20px; height:20px; flex-shrink:0; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; opacity:.45; transition:transform .32s var(--go); }
+.guide-card.open .guide-chevron { transform:rotate(180deg); }
+.guide-head button:focus-visible, .demo-btn:focus-visible { outline:2px solid var(--primary-color-dark); outline-offset:2px; }
+.guide-body { padding:4px 24px 24px; display:grid; grid-template-columns:minmax(0,1fr) 340px; grid-template-rows:auto 1fr; column-gap:26px; align-items:start; }
+.guide-body > .demo { grid-column:2; grid-row:1 / 3; }
+.guide-body.no-demo { grid-template-columns:minmax(0,1fr); }
+.guide-lead { font-size:.92rem; line-height:1.85; margin-bottom:16px; }
+.guide-body b { font-weight:500; }
+.guide-body a { border-bottom:1px solid var(--primary-color); }
+/* 「いまここ」の帯。手順から手順へ、すべって動く */
+.guide-track { position:relative; }
+.guide-now { position:absolute; left:0; right:0; top:0; border-radius:16px; background:rgba(157,180,200,.24); opacity:0; transition:transform .42s var(--go), height .42s var(--go), opacity .25s; }
+.guide-now.on { opacity:1; }
+.guide-steps { list-style:none; counter-reset:g; display:flex; flex-direction:column; gap:4px; }
+.guide-steps li { counter-increment:g; position:relative; display:flex; gap:12px; padding:9px 12px 9px 10px; border-radius:16px; font-size:.92rem; line-height:1.7; }
+.guide-steps li::before {
+  content:counter(g); flex:none; width:24px; height:24px; margin-top:1px; border-radius:50%;
+  display:grid; place-items:center; font-size:.8rem; line-height:1; background:var(--panel-light-border); transition:background .25s, color .25s;
+}
+body.dark .guide-steps li::before { background:var(--panel-dark-2); }
+.guide-steps li.now::before { background:var(--primary-color-dark); color:#fff; }
+.guide-steps li.done::before { content:'✓'; background:var(--primary-color); color:#fff; animation:guidePop .34s cubic-bezier(.34,1.3,.64,1); }
+@keyframes guidePop { 0% { transform:scale(.5); } 60% { transform:scale(1.18); } }
+.guide-tips { list-style:none; margin-top:16px; padding-top:14px; border-top:1px solid var(--panel-light-border); display:flex; flex-direction:column; gap:8px; }
+body.dark .guide-tips { border-color:var(--panel-dark-2); }
+.guide-tips li { position:relative; padding-left:16px; font-size:.85rem; line-height:1.8; opacity:.8; }
+.guide-tips li::before { content:''; position:absolute; left:2px; top:.72em; width:6px; height:6px; border-radius:2px; background:var(--primary-color); }
+
+/* さわれる見本の枠 */
+.demo { position:sticky; top:14px; min-width:0; }
+.demo-bar { display:flex; gap:10px; align-items:baseline; min-height:3.2em; padding:0 6px 8px; font-size:.82rem; line-height:1.6; }
+.demo-count { flex:none; padding:1px 10px; border-radius:24px; font-size:.75rem; background:var(--primary-color-dark); color:#fff; }
+/* 1つ終わるたびに、積み木が1つ落ちてくる */
+.demo-blocks { display:flex; gap:4px; height:22px; align-items:flex-end; padding:0 6px 10px; }
+.demo-blocks i { position:relative; flex:1; height:8px; border-radius:3px; background:var(--panel-light-border); }
+body.dark .demo-blocks i { background:var(--panel-dark-2); }
+.demo-blocks i::after { content:''; position:absolute; inset:0; border-radius:3px; background:var(--primary-color-dark); opacity:0; }
+.demo-blocks i.on::after { opacity:1; animation:guideDrop .42s cubic-bezier(.55,.08,.5,.92); }
+@keyframes guideDrop { 0% { opacity:0; transform:translateY(-14px); } 55% { opacity:1; transform:none; } 72% { transform:translateY(-3px); } 100% { transform:none; } }
+.demo-blocks.fin i { animation:guideHop .5s var(--go) .45s; }
+.demo-blocks.fin i:nth-child(2) { animation-delay:.51s; } .demo-blocks.fin i:nth-child(3) { animation-delay:.57s; } .demo-blocks.fin i:nth-child(4) { animation-delay:.63s; } .demo-blocks.fin i:nth-child(5) { animation-delay:.69s; } .demo-blocks.fin i:nth-child(n+6) { animation-delay:.75s; }
+@keyframes guideHop { 40% { transform:translateY(-6px); } }
+.demo-view { position:relative; height:min(600px, 80vh); height:min(600px, 80svh); border-radius:26px; overflow:hidden; background:var(--bg-light); box-shadow:0 0 0 1px var(--panel-light-border), 0 10px 30px rgba(50,60,80,.10); }
+body.dark .demo-view { background:var(--bg-dark); box-shadow:0 0 0 1px var(--panel-dark-2); }
+.demo-view iframe { display:block; width:100%; height:100%; border:0; opacity:0; transform:translateY(10px); transition:opacity .3s, transform .42s var(--go); color-scheme:normal; }
+.demo[data-state="ready"] .demo-view iframe { opacity:1; transform:none; }
+.demo-msg { position:absolute; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:24px; text-align:center; font-size:.85rem; line-height:1.8; }
+.demo-msg span { opacity:.6; }
+.demo[data-state="loading"] .demo-wait, .demo[data-state="failed"] .demo-fail, .demo[data-state="off"] .demo-off { display:flex; }
+.demo-wait i { width:30px; height:15px; margin-top:-13px; border-radius:4px; background:var(--primary-color); animation:demoStack 1.2s ease-in-out infinite; }
+.demo-wait i:nth-child(2) { animation-delay:.15s; opacity:.75; } .demo-wait i:nth-child(3) { animation-delay:.3s; opacity:.5; }
+@keyframes demoStack { 0%, 60%, 100% { transform:none; } 30% { transform:translateY(-9px); } }
+.demo-tools { display:flex; gap:8px; margin-top:12px; }
+.demo-btn { flex:1; min-height:44px; padding:8px 16px; border:none; border-radius:24px; font:inherit; font-size:.85rem; color:inherit; background:var(--panel-light-border); cursor:pointer; transition:opacity .2s, transform .16s var(--go); }
+body.dark .demo-btn { background:var(--panel-dark-2); }
+.demo-btn.main { background:var(--primary-color-dark); color:#fff; }
+.demo-btn:hover { opacity:.85; } .demo-btn:active { transform:scale(.97); }
+.demo-off .demo-btn { flex:none; }
+.demo-note { margin-top:10px; font-size:.75rem; line-height:1.7; opacity:.6; text-align:center; }
+@media (max-width:719px) {
+  .guide-head button { padding:13px 14px 13px 18px; gap:10px; font-size:.95rem; }
+  .guide-body, .guide-body.no-demo { display:block; padding:2px 14px 20px; }
+  .guide-lead { padding:0 4px; }
+  .demo { position:static; margin-bottom:22px; }
+}
+@media (max-width:480px) {
+  .guide-head button { flex-wrap:wrap; }
+  .guide-head .qa-cat { order:-1; }
+  .guide-head .guide-title { flex:1 1 60%; order:1; }
+  .guide-chevron { order:2; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .demo-wait i, .demo-blocks i, .demo-blocks i::after, .demo-blocks.fin i, .guide-steps li.done::before { animation:none !important; }
+  .guide-chevron, .guide-now, .guide-steps li::before, .demo-view iframe, .demo-btn { transition:none; }
+  .demo-view iframe { transform:none; }
+}
+.help-contact .pill-link { margin:4px; }
