@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<!-- Google アナリティクス(GA4)。広告の機能は使わない -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1EWBC63CZB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-1EWBC63CZB', { allow_google_signals: false, allow_ad_personalization_signals: false });
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ツミキappから書き出したデータ(JSON)の専用エディター。記録・グループ・ToDo・カード・設定まで直せて、2つのファイルを並べて足し合わせられます。">
+<title>Data — ツミキapp</title>
+<link rel="canonical" href="https://about.tsumiki.app/data/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ツミキapp">
+<meta property="og:title" content="Data — ツミキapp">
+<meta property="og:description" content="ツミキappから書き出したデータ(JSON)の専用エディター。記録・グループ・ToDo・カード・設定まで直せて、2つのファイルを並べて足し合わせられます。">
+<meta property="og:url" content="https://about.tsumiki.app/data/">
+<meta property="og:image" content="https://tsumiki.app/app-icon-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="https://tsumiki.app/favicon-v2.ico?v=2" type="image/x-icon">
+<link rel="icon" href="https://tsumiki.app/favicon-v2.png" type="image/png">
+<link rel="shortcut icon" href="https://tsumiki.app/favicon-v2.ico?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="https://tsumiki.app/favicon-v2-32x.png?v=2">
+<link rel="icon" type="image/png" sizes="48x48" href="https://tsumiki.app/favicon-v2-48x.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="https://tsumiki.app/apple-touch-icon-v2.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@14,100;14,200;14,400&family=Jost:wght@300;400;500&family=Zen+Kaku+Gothic+Antique:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="./parts.css">
+<link rel="stylesheet" href="./data.css">
+</head>
+<body class="light">
+<script>try{if(localStorage.getItem('tsumiki_theme')==='dark')document.body.className='dark';}catch(e){}</script>
+
+<div class="top-buttons">
+  <button class="icon-btn" id="themeToggle" aria-label="テーマ切り替え" data-i18n-aria="theme">
+    <svg id="moonIcon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    <svg id="sunIcon"  viewBox="0 0 24 24" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+  </button>
+</div>
+
+<div class="wrapper data-wrapper">
+
+  <div class="page-header">
+    <a class="logo-link" href="https://about.tsumiki.app/">
+      <img id="siteLogo" src="https://tsumiki.app/tsumiki_logo.svg" alt="ツミキapp">
+    </a>
+    <h1>Data</h1>
+    <p data-i18n="lead">ツミキappから書き出したデータの、専用エディターです。<br>2つのファイルを並べて、足し合わせることもできます。</p>
+  </div>
+
+  <nav class="nav-pills">
+    <a href="https://about.tsumiki.app/" class="nav-pill">HOME</a>
+    <a href="https://about.tsumiki.app/blog/" class="nav-pill">BLOG</a>
+    <a href="https://about.tsumiki.app/changelog/" class="nav-pill">CHANGELOG</a>
+    <a href="https://about.tsumiki.app/help/" class="nav-pill">HELP</a>
+    <a href="https://about.tsumiki.app/contact/" class="nav-pill">CONTACT</a>
+    <a href="https://tsumiki.app/" class="nav-pill">TSUMIKI.APP</a>
+  </nav>
+
+  <input type="file" id="dataFile" accept=".json,application/json" hidden>
+  <main id="dataApp"></main>
+  <noscript><p>このページを使うには、JavaScript をオンにしてください。</p></noscript>
+
+  <hr>
+  <footer>
+    © 2025-2026 ツミキapp / Super Hiko14 / 高級ジェネ™ All Rights Reserved.
+    <div class="footer-credit" aria-label="Created by Super Hiko14">
+      <div class="footer-credit-label">Created by</div>
+      <div class="footer-credit-main">Super Hiko14<span class="footer-credit-dot">.</span></div>
+    </div>
+  </footer>
+</div>
+
+<div class="undo-bar" id="dataToast" role="status" aria-live="polite"></div>
+
+<script src="../script.js"></script>
+<!-- 足し合わせの決まりは、アプリと同じファイルを使う -->
+<script src="https://tsumiki.app/data-merge.js?v=1"></script>
+<script src="./parts.js"></script>
+<script src="./settings.js"></script>
+<script src="./words.js"></script>
+<script src="./data.js"></script>
+</body>
+</html>
